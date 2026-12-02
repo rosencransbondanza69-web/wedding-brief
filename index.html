@@ -325,6 +325,46 @@
   }
   .btn-primary:active { transform: scale(0.99); }
 
+  .service-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+  .service-item {
+    border: 1px solid var(--line);
+    background: #fcfaf6;
+    border-radius: 12px;
+    padding: 10px 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .service-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+  }
+  .service-sub {
+    font-size: 11.5px;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .service-badge {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: var(--sage-soft);
+    color: var(--sage);
+    margin-top: 2px;
+  }
+  .service-badge.gift {
+    background: var(--rose-soft);
+    color: #9e6255;
+  }
+
   .toast {
     position: fixed;
     left: 50%;
@@ -439,23 +479,23 @@
   <div class="section conditional" id="sec-film">
     <div class="sec-title"><span class="sec-num">3</span>微电影规格与画面风格</div>
     <div class="field">
-      <label class="q">片子时长与用途 <span class="hint">（单选）</span></label>
+      <label class="q">片子时长与用途 <span class="hint">（1分钟起做，长片享阶梯优惠）</span></label>
       <div class="choices" data-radio="duration">
-        <div class="choice-card" data-val="30~60秒（轻快预告 / 朋友圈请柬版）">
+        <div class="choice-card active" data-val="1分钟 · 标准高定版（60秒起做）">
           <span class="dot"></span>
-          <div><div class="choice-main">30~60 秒 · 预告 / 朋友圈版</div><div class="choice-desc">节奏紧凑，适合发请柬或短视频预热</div></div>
+          <div><div class="choice-main">1 分钟 · 标准高定版 <span class="tag-bundle">60秒起做</span></div><div class="choice-desc">节奏紧凑有记忆点，适合仪式开场或请柬高光展示</div></div>
         </div>
-        <div class="choice-card active" data-val="2~3分钟（仪式前暖场精华版）">
+        <div class="choice-card" data-val="3分钟 · 剧情精华版（180秒 · 长片享优惠）">
           <span class="dot"></span>
-          <div><div class="choice-main">2~3 分钟 · 仪式前暖场精华版</div><div class="choice-desc">起承转合完整，宾客坐下刚好看完</div></div>
+          <div><div class="choice-main">3 分钟 · 剧情精华版 <span class="tag-bundle">长片优惠</span></div><div class="choice-desc">相识→相爱→求婚起承转合完整，宾客坐下刚好看完</div></div>
         </div>
-        <div class="choice-card" data-val="5分钟（完整剧情微电影：相识→相爱→结婚）">
+        <div class="choice-card" data-val="5分钟 · 人生全案版（300秒 · 完整五幕剧情）">
           <span class="dot"></span>
-          <div><div class="choice-main">5 分钟 · 完整人生剧情微电影</div><div class="choice-desc">含相识、磨合小波折、求婚与婚礼高光</div></div>
+          <div><div class="choice-main">5 分钟 · 人生全案版 <span class="tag-bundle">高定旗舰</span></div><div class="choice-desc">五幕完整人生故事，含现实磨合反转与婚礼现场高光</div></div>
         </div>
         <div class="choice-card" data-val="自定义">
           <span class="dot"></span>
-          <div><div class="choice-main">其他 · 自定义时长或用途</div><div class="choice-desc">比如 90 秒迎宾循环、分上下两集等</div></div>
+          <div><div class="choice-main">其他 · 自定义时长或用途</div><div class="choice-desc">比如分上下两集、迎宾循环或其他特定时长</div></div>
         </div>
       </div>
       <input type="text" id="customDuration" class="hidden" style="margin-top:8px;" placeholder="请填写想要的时长与用途（例：90秒，迎宾大屏循环播放）" oninput="renderPreview()" />
@@ -643,6 +683,55 @@
     <div class="preview-box" id="previewBox"></div>
     <button type="button" class="btn-primary" onclick="copyToWechat()">一键复制完整需求单到微信</button>
   </div>
+
+  <!-- 7. 全套可提供服务一览 -->
+  <div class="section">
+    <div class="sec-title"><span class="sec-num rose">✦</span>我们能提供的全部定制服务一览</div>
+    <div class="service-grid">
+      <div class="service-item">
+        <div>
+          <div class="service-name">🎬 AI 婚礼微电影全案定制（1 / 3 / 5 分钟）</div>
+          <div class="service-sub">1 分钟起做，长片享阶梯优惠；含一对一剧情策划、人物面部一致、大屏 1080P 60帧精剪</div>
+        </div>
+        <span class="service-badge">核心主品</span>
+      </div>
+      <div class="service-item">
+        <div>
+          <div class="service-name">🎵 AI 专属婚礼歌曲 + 配套 MV</div>
+          <div class="service-sub">将新人名字、恋爱地名、定情信物写进原创词曲，并配专属动态 MV 画面</div>
+        </div>
+        <span class="service-badge">配套推荐</span>
+      </div>
+      <div class="service-item">
+        <div>
+          <div class="service-name">💌 莫兰迪手写风 · 网页电子请柬</div>
+          <div class="service-sub">手机端翻页动画 + 一键地图导航 + 宾客回执，可单独定制，拍微电影套餐可随单赠送</div>
+        </div>
+        <span class="service-badge gift">可单买 / 赠送</span>
+      </div>
+      <div class="service-item">
+        <div>
+          <div class="service-name">🎙 新人双方仪式致辞 / 誓言定制</div>
+          <div class="service-sub">拒绝千篇一律模板，结合你们的真实故事写出好念、走心又不尬的仪式誓言</div>
+        </div>
+        <span class="service-badge gift">可随单赠送</span>
+      </div>
+      <div class="service-item">
+        <div>
+          <div class="service-name">🖼 AI 跨时空婚纱定妆照（汉服 / 民国 / 韩系）</div>
+          <div class="service-sub">无需折腾去影楼，用同一对新人底照生成多套高清礼服定妆照，可用于迎宾海报与请柬</div>
+        </div>
+        <span class="service-badge">衍生加购</span>
+      </div>
+      <div class="service-item">
+        <div>
+          <div class="service-name">🔗 爆款风格对标复刻 & 现场大屏适配</div>
+          <div class="service-sub">发来喜欢的抖音/小红书模板链接即可对标节奏与色调，交付符合婚礼现场 LED 大屏规格的成片</div>
+        </div>
+        <span class="service-badge">专属保障</span>
+      </div>
+    </div>
+  </div>
 </div>
 
 <div class="toast" id="toast">已复制！打开微信粘贴发送即可</div>
@@ -650,7 +739,7 @@
 <script>
   const state = {
     products: new Set(['film', 'songmv', 'invite', 'speech']),
-    duration: '2~3分钟（仪式前暖场精华版）',
+    duration: '1分钟 · 标准高定版（60秒起做）',
     storyStyle: 'A. 电影纪实风（真实还原初遇、日常与感动）',
     visual: ['韩系清透柔光'],
     songGenre: '温柔民谣（吉他/叙述感）',
