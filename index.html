@@ -453,7 +453,12 @@
           <span class="dot"></span>
           <div><div class="choice-main">5 分钟 · 完整人生剧情微电影</div><div class="choice-desc">含相识、磨合小波折、求婚与婚礼高光</div></div>
         </div>
+        <div class="choice-card" data-val="自定义">
+          <span class="dot"></span>
+          <div><div class="choice-main">其他 · 自定义时长或用途</div><div class="choice-desc">比如 90 秒迎宾循环、分上下两集等</div></div>
+        </div>
       </div>
+      <input type="text" id="customDuration" class="hidden" style="margin-top:8px;" placeholder="请填写想要的时长与用途（例：90秒，迎宾大屏循环播放）" oninput="renderPreview()" />
     </div>
 
     <div class="field">
@@ -471,17 +476,29 @@
           <span class="dot"></span>
           <div><div class="choice-main">C. 轻松喜剧 / 甜宠日常</div><div class="choice-desc">气氛轻松热闹，现场笑声不断</div></div>
         </div>
+        <div class="choice-card" data-val="自定义">
+          <span class="dot"></span>
+          <div><div class="choice-main">D. 其他 · 自定义故事风格</div><div class="choice-desc">有自己想模仿的剧情或特定题材</div></div>
+        </div>
       </div>
+      <input type="text" id="customStoryStyle" class="hidden" style="margin-top:8px;" placeholder="请简述你们想要的故事风格（例：像某部电影的悬疑反转风）" oninput="renderPreview()" />
     </div>
 
     <div class="field">
-      <label class="q">画面质感偏好 <span class="hint">（可多选）</span></label>
+      <label class="q">画面质感与画质偏好 <span class="hint">（可多选，也可自己写）</span></label>
       <div class="pills" data-multi="visual">
         <span class="pill active" data-val="韩系清透柔光">韩系清透柔光</span>
         <span class="pill" data-val="复古胶片 / 港风">复古胶片 / 港风</span>
         <span class="pill" data-val="日系海边清新">日系海边清新</span>
         <span class="pill" data-val="中式汉婚 / 民国风">中式汉婚 / 民国风</span>
+        <span class="pill" data-val="电影级锐利高画质（60帧/4K质感）">电影级高画质/60帧</span>
       </div>
+      <input type="text" id="customVisual" style="margin-top:8px;" placeholder="自填画质/色调偏好（选填，例：想要暗调高级质感 / 柯达胶片颗粒感）" oninput="renderPreview()" />
+    </div>
+
+    <div class="field">
+      <label class="q">对标参考视频 / 模板链接 <span class="hint">（选填 · 抖音/小红书分享口令或网址）</span></label>
+      <textarea id="refLink" placeholder="有看中的爆款视频或模板，直接把抖音/小红书分享链接或口令粘在这里，我们照着这个感觉做～" oninput="renderPreview()"></textarea>
     </div>
   </div>
 
@@ -496,6 +513,7 @@
         <span class="pill" data-val="古风国潮（适合三生三世/汉婚）">古风国潮</span>
         <span class="pill" data-val="轻快甜歌（R&B/日常撒糖）">轻快甜歌</span>
       </div>
+      <input type="text" id="customSongRef" style="margin-top:8px;" placeholder="或直接填参考歌曲/抖音BGM链接（选填，例：想要类似《某某》的曲风）" oninput="renderPreview()" />
     </div>
     <div class="field">
       <label class="q">演唱声线 <span class="hint">（单选）</span></label>
@@ -681,6 +699,12 @@
         group.querySelectorAll('.choice-card').forEach(c => c.classList.remove('active'));
         card.classList.add('active');
         state[key] = card.dataset.val;
+        if (key === 'duration') {
+          document.getElementById('customDuration').classList.toggle('hidden', state.duration !== '自定义');
+        }
+        if (key === 'storyStyle') {
+          document.getElementById('customStoryStyle').classList.toggle('hidden', state.storyStyle !== '自定义');
+        }
         renderPreview();
       });
     });
@@ -730,11 +754,16 @@
     ];
 
     if (state.products.has('film')) {
+      const durText = state.duration === '自定义' ? (`自定义：${v('customDuration') || '待填'}`) : state.duration;
+      const styleText = state.storyStyle === '自定义' ? (`自定义：${v('customStoryStyle') || '待填'}`) : state.storyStyle;
+      const visualParts = [...state.visual];
+      if (v('customVisual')) visualParts.push(`自填：${v('customVisual')}`);
       lines.push(
         '— 一、微电影规格 —',
-        `⏱ 时长用途：${state.duration}`,
-        `🎬 故事风格：${state.storyStyle}`,
-        `🎨 画面质感：${state.visual.length ? state.visual.join('、') : '默认韩系柔光'}`,
+        `⏱ 时长用途：${durText}`,
+        `🎬 故事风格：${styleText}`,
+        `🎨 画面/画质偏好：${visualParts.length ? visualParts.join('、') : '默认韩系柔光'}`,
+        v('refLink') ? `🔗 参考视频/模板：${v('refLink')}` : '',
         ''
       );
     }
@@ -742,7 +771,7 @@
     if (state.products.has('songmv') || state.products.has('songonly')) {
       lines.push(
         '— 二、AI 专属歌曲 & MV —',
-        `🎼 曲风声线：${state.songGenre}｜${state.songVoice}`,
+        `🎼 曲风声线：${state.songGenre}｜${state.songVoice}${v('customSongRef') ? '｜参考：' + v('customSongRef') : ''}`,
         `🔖 歌词必含密码：${v('songKeywords') || '（按下方故事自由发挥）'}`,
         ''
       );
