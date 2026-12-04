@@ -5,15 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>WORLD 10-18 · 陆予安 &amp; 苏晚晴结婚大冒险</title>
 <meta property="og:title" content="WORLD 10-18 · 我们结婚啦！一起来顶金币" />
-<meta property="og:description" content="超级玛丽复古像素风婚礼请柬：顶开问号砖块，看我们从童年到结婚的超大高清回忆！" />
+<meta property="og:description" content="超级玛丽复古像素风婚礼请柬：真人头像跑跳顶砖块，城堡烟花下见！" />
 <meta property="og:image" content="https://rosencransbondanza69-web.github.io/wedding-brief/assets/invite/cover.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
 <style>
   :root {
-    --sky-top: #5cc8ff;
-    --sky-bot: #d6f4ff;
     --brick: #e86a33;
     --brick-dark: #a63f16;
     --gold: #ffd13b;
@@ -53,22 +51,31 @@
       0 26px 70px rgba(43, 35, 56, 0.36),
       0 0 0 4px #ffd13b;
     overflow: hidden;
-    background: linear-gradient(180deg, var(--sky-top) 0%, #9ce0ff 55%, var(--sky-bot) 100%);
+    background: linear-gradient(180deg, #5cc8ff 0%, #a2e3ff 56%, #dcf7ff 100%);
+    transition: background 1.2s ease;
+  }
+  .arcade-shell.firework-sky {
+    background: linear-gradient(180deg, #251d42 0%, #4b326b 55%, #8b4a76 100%);
   }
 
-  /* 像素云朵与太阳 */
+  /* 像素太阳与云朵 */
   .px-sun {
     position: absolute;
     top: 10%;
     right: 7%;
-    width: 66px;
-    height: 66px;
+    width: 62px;
+    height: 62px;
     background: #ffe047;
     border: 4px solid #fffdf5;
     box-shadow: 0 0 0 4px #ffb703;
     border-radius: 12px;
     z-index: 2;
     animation: sunBob 3s ease-in-out infinite;
+    transition: opacity 0.8s ease;
+  }
+  .arcade-shell.firework-sky .px-sun {
+    background: #fff7c2;
+    box-shadow: 0 0 24px rgba(255, 240, 160, 0.85);
   }
   @keyframes sunBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 
@@ -98,7 +105,7 @@
   .hud-stats {
     display: flex;
     gap: 14px;
-    background: rgba(35, 31, 32, 0.82);
+    background: rgba(35, 31, 32, 0.86);
     border: 2.5px solid #ffd13b;
     border-radius: 12px;
     padding: 6px 14px;
@@ -109,11 +116,7 @@
     pointer-events: auto;
   }
   .hud-stats span strong { color: #ffd13b; }
-  .hud-ctrl {
-    display: flex;
-    gap: 8px;
-    pointer-events: auto;
-  }
+  .hud-ctrl { display: flex; gap: 8px; pointer-events: auto; }
   .btn-px {
     border: 2.5px solid #231f20;
     border-radius: 10px;
@@ -144,14 +147,14 @@
   .music-btn svg { width: 16px; height: 16px; fill: #ff3b5c; }
   @keyframes spinWheel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
-  /* 高空微信头像弹幕（置于弹出大照片后方层级，绝不压标题） */
+  /* 高空微信头像弹幕（置于弹出照片后方，绝不压标题） */
   .danmaku-layer {
     position: absolute;
-    top: 52px;
+    top: 50px;
     left: 0;
     right: 0;
-    height: 36px;
-    z-index: 8;
+    height: 34px;
+    z-index: 6;
     pointer-events: none;
     overflow: visible;
   }
@@ -178,10 +181,33 @@
     position: absolute;
     top: 0;
     left: 0;
-    width: 3800px;
+    width: 4000px;
     height: 100%;
     will-change: transform;
-    z-index: 10;
+    z-index: 12;
+  }
+
+  /* 远景像素小山丘与花丛 */
+  .px-hill {
+    position: absolute;
+    bottom: 68px;
+    border-radius: 50% 50% 0 0;
+    background: linear-gradient(180deg, #80ed99 0%, #57cc99 100%);
+    border: 3px solid #231f20;
+    border-bottom: none;
+    z-index: 14;
+    opacity: 0.9;
+  }
+  .px-bush {
+    position: absolute;
+    bottom: 68px;
+    width: 74px;
+    height: 28px;
+    background: #52b788;
+    border: 3px solid #231f20;
+    border-bottom: none;
+    border-radius: 999px 999px 0 0;
+    z-index: 17;
   }
 
   /* 经典红砖地面 */
@@ -199,12 +225,12 @@
     z-index: 20;
   }
 
-  /* 绿色水管装饰 */
+  /* 绿色水管 */
   .pipe {
     position: absolute;
     bottom: 68px;
-    width: 62px;
-    height: 68px;
+    width: 58px;
+    height: 62px;
     background: linear-gradient(90deg, #70e000 0%, #38b000 65%, #007200 100%);
     border: 3px solid #231f20;
     border-bottom: none;
@@ -215,18 +241,64 @@
     position: absolute;
     top: -18px;
     left: -7px;
-    width: 70px;
+    width: 66px;
     height: 20px;
     background: linear-gradient(90deg, #70e000 0%, #38b000 65%, #007200 100%);
     border: 3px solid #231f20;
   }
 
+  /* 沿途像素路标牌 */
+  .px-sign {
+    position: absolute;
+    bottom: 68px;
+    z-index: 17;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .sign-board {
+    background: #fff3c4;
+    border: 3px solid #231f20;
+    border-radius: 8px;
+    padding: 3px 10px;
+    font-family: var(--hand);
+    font-size: 14px;
+    color: #231f20;
+    white-space: nowrap;
+    box-shadow: 0 3px 0 #d98200;
+  }
+  .sign-post {
+    width: 8px;
+    height: 28px;
+    background: #9c6644;
+    border: 2.5px solid #231f20;
+    border-bottom: none;
+  }
+
+  /* 沿途可吃的漂浮金币 */
+  .world-coin {
+    position: absolute;
+    width: 24px;
+    height: 28px;
+    background: radial-gradient(circle at 35% 30%, #fff59d, #ffd13b 65%, #d98200);
+    border: 2.5px solid #231f20;
+    border-radius: 50%;
+    z-index: 21;
+    animation: coinSpin 1.2s ease-in-out infinite;
+    transition: transform 0.28s ease, opacity 0.28s ease;
+  }
+  .world-coin.collected {
+    transform: translateY(-44px) scale(1.3);
+    opacity: 0;
+  }
+  @keyframes coinSpin { 0%, 100% { transform: scaleX(1); } 50% { transform: scaleX(0.55); } }
+
   /* ? 问号砖块 */
   .q-block {
     position: absolute;
     bottom: 162px;
-    width: 54px;
-    height: 54px;
+    width: 50px;
+    height: 50px;
     background: linear-gradient(180deg, #ffe047 0%, var(--gold) 100%);
     border: 3.5px solid #231f20;
     border-radius: 8px;
@@ -235,7 +307,7 @@
     align-items: center;
     justify-content: center;
     font-family: var(--px);
-    font-size: 22px;
+    font-size: 20px;
     color: #231f20;
     z-index: 22;
     transition: transform 0.16s ease, background 0.2s ease;
@@ -247,10 +319,26 @@
     color: #5c4629;
   }
 
-  /* ========== 顶破砖块后弹出的【超大高清照片展示牌】（保证人脸绝对清晰！） ========== */
+  /* +1018 飘字加分 */
+  .score-pop {
+    position: absolute;
+    font-family: var(--px);
+    font-size: 12px;
+    color: #ffd13b;
+    text-shadow: 2px 2px 0 #231f20;
+    z-index: 35;
+    pointer-events: none;
+    animation: scoreUp 0.9s ease-out forwards;
+  }
+  @keyframes scoreUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    100% { transform: translateY(-64px) scale(1.1); opacity: 0; }
+  }
+
+  /* ========== 游戏图鉴质感【超大高清照片展示牌】 ========== */
   .photo-reveal {
     position: absolute;
-    bottom: 224px;
+    bottom: 222px;
     transform: translateX(-50%) scale(0);
     transform-origin: bottom center;
     opacity: 0;
@@ -258,56 +346,64 @@
     display: flex;
     flex-direction: column;
     align-items: center;
-    transition: transform 0.65s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.3s ease;
+    transition: transform 0.65s cubic-bezier(0.22, 1.38, 0.36, 1), opacity 0.3s ease;
   }
-  .photo-reveal.show {
-    transform: translateX(-50%) scale(1);
-    opacity: 1;
-  }
+  .photo-reveal.show { transform: translateX(-50%) scale(1); opacity: 1; }
+
   .reveal-banner {
-    background: #fffdf8;
+    background: linear-gradient(90deg, #fff3c4, #fffdf8);
     border: 3px solid #231f20;
     border-radius: 999px;
     padding: 4px 16px;
     font-family: var(--hand);
-    font-size: 20px;
+    font-size: 19px;
     color: #ff3b5c;
     box-shadow: 0 4px 0 #231f20;
     margin-bottom: 6px;
     white-space: nowrap;
   }
   .reveal-media {
+    position: relative;
     display: flex;
     align-items: flex-end;
     gap: 12px;
-    background: rgba(255, 253, 248, 0.92);
+    background: linear-gradient(180deg, #fffdf9 0%, #fff4e0 100%);
     border: 3.5px solid #231f20;
     border-radius: 16px;
     padding: 10px 14px;
-    box-shadow: 0 12px 24px rgba(0,0,0,0.22), 0 5px 0 #ffd13b;
+    box-shadow: 0 12px 26px rgba(0,0,0,0.24), 0 6px 0 #ffd13b;
+  }
+  .card-tag {
+    position: absolute;
+    top: -10px;
+    right: 12px;
+    background: #2ec4b6;
+    color: #fff;
+    border: 2px solid #231f20;
+    border-radius: 999px;
+    padding: 1px 9px;
+    font-family: var(--px);
+    font-size: 8px;
   }
   .reveal-media img {
-    height: 195px;
+    height: 185px;
     width: auto;
     object-fit: contain;
     border-radius: 8px;
     animation: photoBounce 2.6s ease-in-out infinite;
   }
   .reveal-media img.photo-frame {
-    height: 185px;
+    height: 175px;
     border: 3px solid #fff;
     box-shadow: 0 4px 12px rgba(0,0,0,0.16);
   }
-  @keyframes photoBounce {
-    0%, 100% { transform: rotate(-1.5deg); }
-    50% { transform: rotate(1.5deg) translateY(-3px); }
-  }
+  @keyframes photoBounce { 0%, 100% { transform: rotate(-1.5deg); } 50% { transform: rotate(1.5deg) translateY(-3px); } }
 
   /* 终点旗杆与婚礼城堡 */
   .goal-flagpole {
     position: absolute;
     bottom: 68px;
-    left: 3120px;
+    left: 3320px;
     width: 12px;
     height: 290px;
     background: #fffdf8;
@@ -328,7 +424,7 @@
     position: absolute;
     top: 14px;
     left: 9px;
-    width: 78px;
+    width: 82px;
     height: 44px;
     background: #ff3b5c;
     border: 3px solid #231f20;
@@ -338,26 +434,26 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    transition: top 0.8s ease;
+    transition: top 0.9s ease;
   }
   .goal-flag.down { top: 210px; }
 
   .goal-castle {
     position: absolute;
     bottom: 68px;
-    left: 3250px;
-    width: 220px;
-    height: 210px;
+    left: 3440px;
+    width: 240px;
+    height: 220px;
     z-index: 19;
   }
 
-  /* 主角：像素婚礼跑跳小人（戴头纱新娘+黑西装新郎双人小车/双人组） */
+  /* ========== 主角：真人头像 + 像素身体 + 奔跑小柯基 ========== */
   .hero-runner {
     position: absolute;
     bottom: 68px;
-    left: 120px;
-    width: 108px;
-    height: 86px;
+    left: 110px;
+    width: 172px;
+    height: 108px;
     z-index: 26;
     will-change: transform;
   }
@@ -365,32 +461,58 @@
     width: 100%;
     height: 100%;
     position: relative;
-    animation: runStep 0.28s steps(2) infinite;
+    animation: runStep 0.26s steps(2) infinite;
   }
   .hero-runner.idle .runner-bob { animation: none; }
-  @keyframes runStep {
-    0% { transform: translateY(0); }
-    50% { transform: translateY(-4px); }
-  }
+  @keyframes runStep { 0% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
 
-  /* 经典金币弹出特效 */
-  .coin-pop {
+  /* 奔跑小柯基（跟在新人后面蹦跳） */
+  .runner-pet {
     position: absolute;
-    width: 26px;
-    height: 32px;
-    background: #ffd13b;
-    border: 3px solid #231f20;
-    border-radius: 50%;
-    z-index: 30;
-    animation: coinUp 0.65s ease-out forwards;
+    left: 0;
+    bottom: 0;
+    height: 58px;
+    width: auto;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.22));
+    animation: petHop 0.35s ease-in-out infinite alternate;
   }
-  @keyframes coinUp {
-    0% { transform: translateY(0) scale(0.8); opacity: 1; }
-    60% { transform: translateY(-76px) scale(1.1); opacity: 1; }
-    100% { transform: translateY(-96px) scale(0.9); opacity: 0; }
+  @keyframes petHop { from { transform: translateY(0) rotate(-4deg); } to { transform: translateY(-6px) rotate(4deg); } }
+
+  /* 新娘与新郎真人头 + 像素身体 */
+  .runner-char {
+    position: absolute;
+    bottom: 0;
+    width: 56px;
+    height: 104px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .runner-char.bride { left: 52px; }
+  .runner-char.groom { left: 108px; }
+  .runner-head {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    z-index: 2;
+    margin-bottom: -8px;
+    filter: drop-shadow(0 3px 5px rgba(0,0,0,0.22));
+    animation: headTilt 0.5s ease-in-out infinite alternate;
+  }
+  .runner-char.groom .runner-head { animation-delay: -0.25s; }
+  @keyframes headTilt { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+
+  /* 烟花粒子画布 */
+  #fireworksCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 46;
   }
 
-  /* 开屏街机封面 */
+  /* 开屏封面 */
   .cover-overlay {
     position: absolute;
     inset: 0;
@@ -410,7 +532,7 @@
     border-radius: 20px;
     padding: 26px 40px;
     box-shadow: 0 18px 50px rgba(0,0,0,0.45);
-    max-width: 520px;
+    max-width: 530px;
   }
   .start-btn {
     border: 3px solid #231f20;
@@ -433,21 +555,20 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(35, 31, 32, 0.45);
-    backdrop-filter: blur(4px);
+    background: rgba(24, 18, 42, 0.35);
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.5s ease;
+    transition: opacity 0.55s ease;
   }
   .finale-card.show { opacity: 1; pointer-events: auto; }
   .finale-paper {
     width: min(88%, 560px);
-    background: #fffdf8;
+    background: linear-gradient(180deg, #fffdf9 0%, #fff4dc 100%);
     border: 4px solid #ffd13b;
     border-radius: 22px;
     padding: 24px 28px;
     text-align: center;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.38), 0 0 0 4px #231f20;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.42), 0 0 0 4px #231f20;
   }
   .finale-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
 
@@ -460,7 +581,7 @@
 <body>
 
 <div class="arcade-shell" id="arcadeShell">
-  <audio id="bgm" src="assets/invite/bgm-apartment.mp3" preload="auto" loop></audio>
+  <audio id="bgm" src="assets/invite/bgm-mario.mp3" preload="auto" loop></audio>
 
   <div class="px-sun"></div>
   <div class="px-cloud pc1"></div>
@@ -468,12 +589,12 @@
 
   <div class="danmaku-layer" id="danmakuLayer"></div>
 
-  <!-- 顶部街机计分板 -->
   <div class="arcade-hud">
     <div class="hud-stats">
       <span>WORLD <strong>10-18</strong></span>
+      <span>🪙 <strong id="scoreText">0</strong></span>
       <span>💍 <strong id="coinCount">0 / 4</strong></span>
-      <span>TIME <strong id="timeLeft">16</strong></span>
+      <span>TIME <strong id="timeLeft">24</strong></span>
     </div>
     <div class="hud-ctrl">
       <button class="btn-px red" id="btnReplay" type="button">↻ 重新闯关</button>
@@ -485,50 +606,84 @@
 
   <!-- 横向卷轴像素关卡 -->
   <div class="world-track" id="worldTrack">
+    <!-- 远景小山与灌木 -->
+    <div class="px-hill" style="left: 160px; width: 220px; height: 90px;"></div>
+    <div class="px-hill" style="left: 980px; width: 260px; height: 110px;"></div>
+    <div class="px-hill" style="left: 1840px; width: 240px; height: 95px;"></div>
+    <div class="px-hill" style="left: 2740px; width: 280px; height: 115px;"></div>
+    <div class="px-bush" style="left: 460px;"></div>
+    <div class="px-bush" style="left: 1260px;"></div>
+    <div class="px-bush" style="left: 2120px;"></div>
+    <div class="px-bush" style="left: 2980px;"></div>
+
+    <!-- 路牌 -->
+    <div class="px-sign" style="left: 280px;">
+      <div class="sign-board">▶ 出发去结婚</div>
+      <div class="sign-post"></div>
+    </div>
+    <div class="px-sign" style="left: 1680px;">
+      <div class="sign-board">2021 · 巷口初遇</div>
+      <div class="sign-post"></div>
+    </div>
+    <div class="px-sign" style="left: 3180px;">
+      <div class="sign-board">前方礼堂 · 放烟花!</div>
+      <div class="sign-post"></div>
+    </div>
+
     <div class="ground-floor"></div>
 
     <!-- 装饰水管 -->
-    <div class="pipe" style="left: 360px;"></div>
-    <div class="pipe" style="left: 1120px; height: 84px;"></div>
-    <div class="pipe" style="left: 1880px;"></div>
-    <div class="pipe" style="left: 2660px; height: 88px;"></div>
+    <div class="pipe" style="left: 390px;"></div>
+    <div class="pipe" style="left: 1160px; height: 80px;"></div>
+    <div class="pipe" style="left: 1960px;"></div>
+    <div class="pipe" style="left: 2760px; height: 84px;"></div>
 
-    <!-- 4 个 ? 问号砖块 + 对应弹出的超大清晰照片展示牌 -->
-    <!-- 砖块 1：童年照片 -->
-    <div class="q-block" data-idx="0" style="left: 560px;">?</div>
-    <div class="photo-reveal" data-rev="0" style="left: 587px;">
+    <!-- 沿途可吃的悬浮金币 -->
+    <div class="world-coin" data-x="450" style="left:450px;bottom:145px;"></div>
+    <div class="world-coin" data-x="500" style="left:500px;bottom:165px;"></div>
+    <div class="world-coin" data-x="1220" style="left:1220px;bottom:150px;"></div>
+    <div class="world-coin" data-x="1270" style="left:1270px;bottom:170px;"></div>
+    <div class="world-coin" data-x="2020" style="left:2020px;bottom:148px;"></div>
+    <div class="world-coin" data-x="2070" style="left:2070px;bottom:168px;"></div>
+    <div class="world-coin" data-x="2820" style="left:2820px;bottom:152px;"></div>
+    <div class="world-coin" data-x="2870" style="left:2870px;bottom:172px;"></div>
+
+    <!-- 4 个 ? 问号砖块 + 图鉴质感超大照片卡 -->
+    <div class="q-block" data-idx="0" style="left: 600px;">?</div>
+    <div class="photo-reveal" data-rev="0" style="left: 625px;">
       <div class="reveal-banner">① 小时候的我们 · 各自长大</div>
       <div class="reveal-media">
+        <span class="card-tag">STAGE 01</span>
         <img src="assets/cutouts/kid-groom.png" alt="新郎童年" />
         <img src="assets/cutouts/kid-bride.png" alt="新娘童年" />
       </div>
     </div>
 
-    <!-- 砖块 2：双方父母 -->
-    <div class="q-block" data-idx="1" style="left: 1320px;">?</div>
-    <div class="photo-reveal" data-rev="1" style="left: 1347px;">
+    <div class="q-block" data-idx="1" style="left: 1380px;">?</div>
+    <div class="photo-reveal" data-rev="1" style="left: 1405px;">
       <div class="reveal-banner">② 双方父母 · 联名诚邀</div>
       <div class="reveal-media">
+        <span class="card-tag">STAGE 02</span>
         <img src="assets/cutouts/parents-groom.png" alt="男方父母" />
         <img src="assets/cutouts/parents-bride.png" alt="女方父母" />
       </div>
     </div>
 
-    <!-- 砖块 3：柯基花童 + 初遇合照 -->
-    <div class="q-block" data-idx="2" style="left: 2080px;">?</div>
-    <div class="photo-reveal" data-rev="2" style="left: 2107px;">
+    <div class="q-block" data-idx="2" style="left: 2180px;">?</div>
+    <div class="photo-reveal" data-rev="2" style="left: 2205px;">
       <div class="reveal-banner">③ 柯基花童 &amp; 五年相恋故事</div>
       <div class="reveal-media">
+        <span class="card-tag">STAGE 03</span>
         <img src="assets/cutouts/pet-corgi.png" alt="柯基" />
         <img class="photo-frame" src="assets/invite/story_01.jpg" alt="相恋" />
       </div>
     </div>
 
-    <!-- 砖块 4：盛装婚纱大合影 -->
-    <div class="q-block" data-idx="3" style="left: 2820px;">?</div>
-    <div class="photo-reveal" data-rev="3" style="left: 2847px;">
+    <div class="q-block" data-idx="3" style="left: 2980px;">?</div>
+    <div class="photo-reveal" data-rev="3" style="left: 3005px;">
       <div class="reveal-banner">④ 盛装以待 · 10·18 结婚啦！</div>
       <div class="reveal-media">
+        <span class="card-tag">FINAL</span>
         <img src="assets/cutouts/couple-01.png" alt="婚纱全身照" />
         <img class="photo-frame" src="assets/stickers/照-03.jpg" alt="定妆照" />
       </div>
@@ -539,51 +694,57 @@
       <div class="goal-ball"></div>
       <div class="goal-flag" id="goalFlag">10·18</div>
     </div>
-    <svg class="goal-castle" viewBox="0 0 220 210">
-      <rect x="20" y="90" width="180" height="120" fill="#fff3c4" stroke="#231f20" stroke-width="4"/>
-      <rect x="55" y="40" width="110" height="60" fill="#ffd6e0" stroke="#231f20" stroke-width="4"/>
-      <polygon points="50,40 110,4 170,40" fill="#ff3b5c" stroke="#231f20" stroke-width="4"/>
-      <path d="M84,210 L84,142 A26,26 0 0,1 136,142 L136,210 Z" fill="#231f20"/>
-      <rect x="26" y="76" width="24" height="14" fill="#ff3b5c" stroke="#231f20" stroke-width="3"/>
-      <rect x="170" y="76" width="24" height="14" fill="#ff3b5c" stroke="#231f20" stroke-width="3"/>
+    <svg class="goal-castle" viewBox="0 0 240 220">
+      <rect x="20" y="92" width="200" height="128" fill="#fff3c4" stroke="#231f20" stroke-width="4"/>
+      <rect x="62" y="42" width="116" height="58" fill="#ffd6e0" stroke="#231f20" stroke-width="4"/>
+      <polygon points="55,42 120,4 185,42" fill="#ff3b5c" stroke="#231f20" stroke-width="4"/>
+      <path d="M90,220 L90,145 A30,30 0 0,1 150,145 L150,220 Z" fill="#ffb703" stroke="#231f20" stroke-width="3.5"/>
+      <rect x="28" y="76" width="26" height="16" fill="#ff3b5c" stroke="#231f20" stroke-width="3"/>
+      <rect x="186" y="76" width="26" height="16" fill="#ff3b5c" stroke="#231f20" stroke-width="3"/>
     </svg>
 
-    <!-- 主角：像素婚礼双人小人 -->
+    <!-- 主角：奔跑小柯基 + 真人头像像素新娘新郎 -->
     <div class="hero-runner" id="heroRunner">
       <div class="runner-bob">
-        <svg viewBox="0 0 110 86" width="100%" height="100%">
-          <!-- 新娘小像素人（白裙+头纱） -->
-          <circle cx="32" cy="24" r="14" fill="#ffe0bd" stroke="#231f20" stroke-width="3"/>
-          <path d="M18,22 Q32,4 46,22" fill="#4a3728"/>
-          <path d="M20,38 L44,38 L52,72 L12,72 Z" fill="#fffdf8" stroke="#231f20" stroke-width="3"/>
-          <!-- 新郎小像素人（黑西装+红领结） -->
-          <circle cx="76" cy="22" r="15" fill="#ffe0bd" stroke="#231f20" stroke-width="3"/>
-          <path d="M60,18 Q76,2 92,18" fill="#231f20"/>
-          <rect x="62" y="38" width="28" height="34" rx="4" fill="#2b2338" stroke="#231f20" stroke-width="3"/>
-          <polygon points="71,41 81,41 76,48" fill="#ff3b5c"/>
-          <!-- 脚 -->
-          <rect x="20" y="72" width="12" height="10" rx="3" fill="#ff3b5c" stroke="#231f20" stroke-width="2.5"/>
-          <rect x="64" y="72" width="12" height="10" rx="3" fill="#231f20"/>
-          <rect x="80" y="72" width="12" height="10" rx="3" fill="#231f20"/>
-        </svg>
+        <img class="runner-pet" src="assets/cutouts/pet-corgi.png" alt="柯基" />
+        <div class="runner-char bride">
+          <img class="runner-head" src="assets/cutouts/head-bride.png" alt="新娘" />
+          <svg width="46" height="52" viewBox="0 0 46 52">
+            <path d="M12,4 L34,4 L42,40 L4,40 Z" fill="#fffdf8" stroke="#231f20" stroke-width="3"/>
+            <rect x="12" y="40" width="9" height="9" fill="#ff3b5c" stroke="#231f20" stroke-width="2"/>
+            <rect x="25" y="40" width="9" height="9" fill="#ff3b5c" stroke="#231f20" stroke-width="2"/>
+          </svg>
+        </div>
+        <div class="runner-char groom">
+          <img class="runner-head" src="assets/cutouts/head-groom.png" alt="新郎" />
+          <svg width="46" height="52" viewBox="0 0 46 52">
+            <rect x="9" y="4" width="28" height="36" rx="4" fill="#2b2338" stroke="#231f20" stroke-width="3"/>
+            <polygon points="18,8 28,8 23,16" fill="#ff3b5c"/>
+            <rect x="11" y="40" width="9" height="9" fill="#231f20"/>
+            <rect x="26" y="40" width="9" height="9" fill="#231f20"/>
+          </svg>
+        </div>
       </div>
     </div>
   </div>
 
-  <!-- 开屏 -->
+  <!-- 烟花粒子画布 -->
+  <canvas id="fireworksCanvas"></canvas>
+
+  <!-- 开屏封面 -->
   <div class="cover-overlay" id="coverOverlay">
     <div class="cover-box">
       <div style="font-family:var(--px);font-size:11px;color:#ff3b5c;margin-bottom:10px;">WORLD 10-18 · READY?</div>
       <h1 style="font-family:var(--hand);font-size:38px;color:#231f20;margin:0 0 10px;">陆予安 &amp; 苏晚晴结婚大冒险</h1>
       <p style="font-family:var(--serif);font-size:13.5px;color:#555;margin:0 0 20px;line-height:1.7;">
-        点击开始闯关，看像素新人一路顶开 4 个神秘问号砖块<br>
-        解锁童年、爸妈、柯基与婚纱的超大高清回忆！
+        真人头像跑跳吃金币、顶开 4 大回忆砖块<br>
+        最后在城堡烟花下，共赴 10 月 18 日婚礼之约！
       </p>
       <button class="start-btn" id="btnStart" type="button">🪙 INSERT COIN · 开始闯关</button>
     </div>
   </div>
 
-  <!-- 通关弹窗 -->
+  <!-- 终点 STAGE CLEAR 纪念卡 -->
   <div class="finale-card" id="finaleCard">
     <div class="finale-paper">
       <div style="font-family:var(--px);font-size:12px;color:#ff3b5c;">★ STAGE CLEAR ★</div>
@@ -618,7 +779,7 @@
 
 <script>
 (() => {
-  // 8-bit 经典电子音效
+  // 8-bit 电子音效 + 烟花爆炸音效
   const AudioCtx = window.AudioContext || window.webkitAudioContext;
   let actx = null;
   function tone(freq, dur = 0.1, type = 'square', vol = 0.08, slideTo = null) {
@@ -636,36 +797,42 @@
     o.start(); o.stop(actx.currentTime + dur);
   }
   const SFX = {
-    jump() { tone(330, 0.14, 'square', 0.07, 680); },
+    jump() { tone(330, 0.14, 'square', 0.06, 680); },
+    miniCoin() { tone(1318.5, 0.08, 'sine', 0.08, 1760); },
     coin() {
-      tone(987.77, 0.08, 'square', 0.09);
-      setTimeout(() => tone(1318.5, 0.25, 'square', 0.09), 75);
+      tone(987.77, 0.08, 'square', 0.08);
+      setTimeout(() => tone(1318.5, 0.25, 'square', 0.08), 75);
+    },
+    boom() {
+      tone(160, 0.24, 'triangle', 0.14, 48);
+      setTimeout(() => tone(880, 0.14, 'sine', 0.06, 440), 40);
     },
     clear() {
-      [523, 659, 784, 1046, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'square', 0.08), i * 110));
+      [523, 659, 784, 1046, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'square', 0.07), i * 110));
     }
   };
 
-  // 背景音乐
+  // 背景音乐（婚礼狂欢序曲）
   const bgm = document.getElementById('bgm');
   const musicBtn = document.getElementById('musicBtn');
   let playing = false;
   function playMusic() {
     if (playing) return;
-    bgm.volume = 0.65;
+    bgm.volume = 0.72;
+    bgm.currentTime = 0;
     bgm.play().then(() => { playing = true; musicBtn.classList.add('playing'); }).catch(() => {});
   }
   musicBtn.addEventListener('click', () => {
     if (playing) { bgm.pause(); playing = false; musicBtn.classList.remove('playing'); }
-    else { playMusic(); }
+    else { bgm.play().then(() => { playing = true; musicBtn.classList.add('playing'); }).catch(() => {}); }
   });
 
   // 弹幕
   const dmLayer = document.getElementById('danmakuLayer');
   const dmList = [
-    { name: '阿杰', avatar: 'assets/cutouts/head-groom.png', text: '这波马里奥婚礼太秀了哈哈！🍄' },
-    { name: '七七', avatar: 'assets/cutouts/pet-corgi.png', text: '顶砖块蹦出大柯基我直接笑喷 🐶' },
-    { name: '表姐', avatar: 'assets/stickers/照-03.jpg', text: '每张照片都超清楚，10月18见！' }
+    { name: '阿杰', avatar: 'assets/cutouts/head-groom.png', text: '真人头像跑马里奥也太绝了吧！🍄' },
+    { name: '七七', avatar: 'assets/cutouts/pet-corgi.png', text: '小柯基跟在后面蹦蹦跳跳可爱哭 🐶' },
+    { name: '表姐', avatar: 'assets/stickers/照-03.jpg', text: '最后城堡烟花看燃了，10·18 见！' }
   ];
   let dmIdx = 0;
   function spawnDm(item) {
@@ -674,36 +841,41 @@
     el.innerHTML = `<img class="dm-avatar" src="${item.avatar}" alt="" /><span>${item.name}: ${item.text}</span>`;
     dmLayer.appendChild(el);
     const w = document.getElementById('arcadeShell').clientWidth || 960;
-    const anim = el.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${w + 260}px)` }], { duration: 7600, easing: 'linear' });
+    const anim = el.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${w + 280}px)` }], { duration: 7800, easing: 'linear' });
     anim.onfinish = () => el.remove();
   }
 
-  // 主闯关运动引擎
+  // 主闯关引擎（24s 节奏对齐 30s 音频）
+  const shell = document.getElementById('arcadeShell');
   const worldTrack = document.getElementById('worldTrack');
   const hero = document.getElementById('heroRunner');
   const qBlocks = [...document.querySelectorAll('.q-block')];
   const reveals = [...document.querySelectorAll('.photo-reveal')];
+  const worldCoins = [...document.querySelectorAll('.world-coin')];
+  const scoreText = document.getElementById('scoreText');
   const coinCount = document.getElementById('coinCount');
   const timeLeft = document.getElementById('timeLeft');
   const goalFlag = document.getElementById('goalFlag');
   const finaleCard = document.getElementById('finaleCard');
 
-  const blockXs = [560, 1320, 2080, 2820];
-  const DURATION_MS = 16000;
-  const START_X = 120;
-  const END_X = 3110;
+  const blockXs = [600, 1380, 2180, 2980];
+  const DURATION_MS = 23500;
+  const START_X = 110;
+  const END_X = 3310;
   let running = false;
   let startTs = null;
   let rafId = null;
   let hitSet = new Set();
+  let score = 0;
 
-  function popCoinAt(x) {
-    const c = document.createElement('div');
-    c.className = 'coin-pop';
-    c.style.left = (x + 14) + 'px';
-    c.style.bottom = '270px';
-    worldTrack.appendChild(c);
-    setTimeout(() => c.remove(), 700);
+  function popScoreAt(x) {
+    const s = document.createElement('div');
+    s.className = 'score-pop';
+    s.textContent = '+1018';
+    s.style.left = (x + 6) + 'px';
+    s.style.bottom = '230px';
+    worldTrack.appendChild(s);
+    setTimeout(() => s.remove(), 950);
   }
 
   function step(ts) {
@@ -712,32 +884,44 @@
     const p = Math.min(1, (ts - startTs) / DURATION_MS);
     const x = START_X + (END_X - START_X) * p;
 
-    // 接近每个 ? 砖块时自动起跳抛物线
+    // 吃沿途小金币
+    worldCoins.forEach(c => {
+      if (!c.classList.contains('collected') && x + 120 >= Number(c.dataset.x)) {
+        c.classList.add('collected');
+        score += 100;
+        scoreText.textContent = String(score);
+        SFX.miniCoin();
+      }
+    });
+
+    // 接近 ? 砖块自动起跳
     let jumpY = 0;
     blockXs.forEach((bx, idx) => {
-      const dist = x - (bx - 28);
-      if (Math.abs(dist) < 75) {
-        const norm = 1 - Math.abs(dist) / 75;
-        jumpY = Math.max(jumpY, Math.sin(norm * Math.PI * 0.5) * 94);
-        if (Math.abs(dist) < 20 && !hitSet.has(idx)) {
+      const dist = (x + 86) - bx;
+      if (Math.abs(dist) < 76) {
+        const norm = 1 - Math.abs(dist) / 76;
+        jumpY = Math.max(jumpY, Math.sin(norm * Math.PI * 0.5) * 86);
+        if (Math.abs(dist) < 22 && !hitSet.has(idx)) {
           hitSet.add(idx);
           SFX.jump();
           setTimeout(() => {
             SFX.coin();
             qBlocks[idx].classList.add('hit');
             reveals[idx].classList.add('show');
-            popCoinAt(bx);
+            popScoreAt(bx);
+            score += 1018;
+            scoreText.textContent = String(score);
             coinCount.textContent = `${hitSet.size} / 4`;
           }, 90);
         }
       }
     });
 
-    const viewW = document.getElementById('arcadeShell').clientWidth || 960;
-    const camX = Math.max(0, Math.min(3800 - viewW, x - viewW * 0.30));
+    const viewW = shell.clientWidth || 960;
+    const camX = Math.max(0, Math.min(4000 - viewW, x - viewW * 0.28));
     worldTrack.style.transform = `translateX(${-camX}px)`;
     hero.style.transform = `translate(${x - START_X}px, ${-jumpY}px)`;
-    timeLeft.textContent = String(Math.max(0, Math.ceil((1 - p) * 16)));
+    timeLeft.textContent = String(Math.max(0, Math.ceil((1 - p) * 24)));
 
     if (p < 1) {
       rafId = requestAnimationFrame(step);
@@ -745,20 +929,93 @@
       running = false;
       hero.classList.add('idle');
       goalFlag.classList.add('down');
+      shell.classList.add('firework-sky');
       SFX.clear();
-      setTimeout(() => finaleCard.classList.add('show'), 900);
+      launchFireworksShow();
+      setTimeout(() => finaleCard.classList.add('show'), 2600);
     }
+  }
+
+  // ===== 城堡多巴胺璀璨烟花秀 =====
+  const canvas = document.getElementById('fireworksCanvas');
+  const ctx = canvas.getContext('2d');
+  let sparks = [];
+  let fwAnimRunning = false;
+
+  function spawnFireworkBurst(rx, ry, count = 72) {
+    canvas.width = shell.clientWidth || 960;
+    canvas.height = shell.clientHeight || 540;
+    const cx = canvas.width * rx;
+    const cy = canvas.height * ry;
+    const palette = ['#ff3b5c', '#ffd13b', '#2ec4b6', '#ff8fa3', '#fff59d', '#a78bfa'];
+    SFX.boom();
+    for (let i = 0; i < count; i++) {
+      const ang = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.14;
+      const spd = 2.4 + Math.random() * 6.4;
+      sparks.push({
+        x: cx, y: cy,
+        vx: Math.cos(ang) * spd, vy: Math.sin(ang) * spd,
+        size: 5.5 + Math.random() * 4.5,
+        color: palette[Math.floor(Math.random() * palette.length)],
+        life: 1
+      });
+    }
+    if (!fwAnimRunning) {
+      fwAnimRunning = true;
+      requestAnimationFrame(drawFireworks);
+    }
+  }
+
+  function drawFireworks() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    sparks = sparks.filter(s => s.life > 0.03);
+    sparks.forEach(s => {
+      s.x += s.vx;
+      s.y += s.vy;
+      s.vy += 0.085;
+      s.vx *= 0.986;
+      s.life *= 0.978;
+      ctx.save();
+      ctx.globalAlpha = s.life;
+      ctx.shadowColor = s.color;
+      ctx.shadowBlur = 10;
+      ctx.fillStyle = s.color;
+      ctx.fillRect(s.x - s.size / 2, s.y - s.size / 2, s.size, s.size);
+      ctx.restore();
+    });
+    if (sparks.length > 0) requestAnimationFrame(drawFireworks);
+    else fwAnimRunning = false;
+  }
+
+  function launchFireworksShow() {
+    const bursts = [
+      [0.24, 0.28, 0],
+      [0.74, 0.24, 340],
+      [0.50, 0.20, 700],
+      [0.34, 0.32, 1080],
+      [0.66, 0.28, 1460],
+      [0.50, 0.24, 1880],
+      [0.28, 0.22, 2260],
+      [0.72, 0.30, 2600]
+    ];
+    bursts.forEach(([rx, ry, delay]) => {
+      setTimeout(() => spawnFireworkBurst(rx, ry, 72), delay);
+    });
   }
 
   function startRun() {
     running = true;
     startTs = null;
+    score = 0;
     hitSet.clear();
+    shell.classList.remove('firework-sky');
     hero.classList.remove('idle');
     qBlocks.forEach(b => b.classList.remove('hit'));
     reveals.forEach(r => r.classList.remove('show'));
+    worldCoins.forEach(c => c.classList.remove('collected'));
     goalFlag.classList.remove('down');
     finaleCard.classList.remove('show');
+    scoreText.textContent = '0';
     coinCount.textContent = '0 / 4';
     if (rafId) cancelAnimationFrame(rafId);
     rafId = requestAnimationFrame(step);
@@ -768,13 +1025,12 @@
     document.getElementById('coverOverlay').classList.add('opened');
     playMusic();
     spawnDm(dmList[dmIdx++ % dmList.length]);
-    setInterval(() => spawnDm(dmList[dmIdx++ % dmList.length]), 2400);
+    setInterval(() => spawnDm(dmList[dmIdx++ % dmList.length]), 2600);
     setTimeout(startRun, 300);
   });
-  document.getElementById('btnReplay').addEventListener('click', startRun);
-  document.getElementById('btnWatchAgain').addEventListener('click', startRun);
+  document.getElementById('btnReplay').addEventListener('click', () => { playMusic(); startRun(); });
+  document.getElementById('btnWatchAgain').addEventListener('click', () => { playMusic(); startRun(); });
 
-  // 回执
   const rsvpModal = document.getElementById('rsvpModal');
   document.getElementById('btnOpenRsvp').addEventListener('click', () => rsvpModal.classList.add('show'));
   document.getElementById('rClose').addEventListener('click', () => rsvpModal.classList.remove('show'));
