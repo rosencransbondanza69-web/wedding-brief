@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>宋韵花笺 · 陆予安 &amp; 苏晚晴新中式喜帖</title>
+<style>
+  :root {
+    --paper: #f6efe0;       /* 宣纸米黄 */
+    --outer: #e4dac7;
+    --card: #fcf8ee;
+    --cinnabar: #9e3b33;    /* 朱砂印泥红 */
+    --jade: #354842;        /* 远山黛青 */
+    --gold: #b48a5a;
+    --muted: #76746a;
+    --line: rgba(158, 59, 51, 0.22);
+    --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--outer);
+    color: var(--jade);
+    font-family: var(--sans);
+    line-height: 1.7;
+  }
+  .scroll-shell {
+    max-width: 450px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 16px 16px 48px;
+    box-shadow: 0 24px 64px rgba(53, 72, 66, 0.16);
+    position: relative;
+  }
+  .style-nav {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .style-nav a {
+    font-size: 11px;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: var(--card);
+  }
+  .style-nav a.active {
+    background: var(--cinnabar);
+    color: #fcf8ee;
+    border-color: var(--cinnabar);
+  }
+
+  /* 花笺外框 */
+  .hanjian-frame {
+    border: 1.5px solid var(--cinnabar);
+    padding: 18px 16px 24px;
+    background: var(--card);
+    position: relative;
+  }
+  .hanjian-frame::after {
+    content: "";
+    position: absolute;
+    inset: 6px;
+    border: 1px solid rgba(180, 138, 90, 0.4);
+    pointer-events: none;
+  }
+
+  /* 竖排抬头与朱砂印章 */
+  .top-poem-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 16px;
+    padding: 4px 6px;
+  }
+  .seal-box {
+    width: 42px;
+    height: 42px;
+    background: var(--cinnabar);
+    color: #fcf8ee;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    justify-items: center;
+    border-radius: 4px;
+    padding: 3px;
+    line-height: 1;
+    box-shadow: 0 4px 12px rgba(158, 59, 51, 0.28);
+  }
+  .vert-text {
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--jade);
+    line-height: 1.9;
+  }
+  .vert-sub {
+    writing-mode: vertical-rl;
+    font-family: var(--serif);
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  /* 宋韵全彩人像 */
+  .song-photo {
+    border: 1px solid rgba(180, 138, 90, 0.5);
+    padding: 5px;
+    background: var(--paper);
+    margin-bottom: 16px;
+  }
+  .song-photo img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+  }
+
+  .names-center {
+    text-align: center;
+    margin-bottom: 18px;
+  }
+  .names-center h1 {
+    font-family: var(--serif);
+    font-size: 25px;
+    letter-spacing: 4px;
+    margin: 0 0 4px;
+    color: var(--jade);
+  }
+  .names-center p {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    color: var(--cinnabar);
+    letter-spacing: 2px;
+    margin: 0;
+  }
+
+  .poem-block {
+    background: var(--paper);
+    border-left: 2.5px solid var(--cinnabar);
+    padding: 12px 14px;
+    font-family: var(--serif);
+    font-size: 13.5px;
+    line-height: 1.9;
+    margin-bottom: 18px;
+  }
+
+  .ritual-list {
+    border-top: 1px dashed var(--line);
+    border-bottom: 1px dashed var(--line);
+    padding: 12px 0;
+    margin-bottom: 16px;
+    font-size: 13px;
+  }
+  .ritual-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 5px 0;
+  }
+  .ritual-item strong { color: var(--cinnabar); font-family: var(--serif); }
+
+  .rsvp-box {
+    display: flex;
+    gap: 8px;
+  }
+  .rsvp-box input {
+    flex: 1;
+    padding: 9px 11px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    font-size: 13.5px;
+    outline: none;
+  }
+  .rsvp-box button {
+    border: none;
+    background: var(--cinnabar);
+    color: #fcf8ee;
+    padding: 9px 16px;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+  }
+  .song-reply {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--cinnabar);
+    display: none;
+  }
+  .footer-bar {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .footer-bar a { color: var(--cinnabar); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="scroll-shell">
+  <nav class="style-nav">
+    <a href="invitation.html">① 莫兰迪手账</a>
+    <a href="invite-chronicle.html">② 暖金报刊体</a>
+    <a href="invite-song.html" class="active">③ 宋韵花笺</a>
+    <a href="invite-passport.html">④ 爱情护照</a>
+  </nav>
+
+  <div class="hanjian-frame">
+    <div class="top-poem-row">
+      <div class="seal-box"><span>佳</span><span>期</span><span>如</span><span>约</span></div>
+      <div style="display:flex;gap:12px;">
+        <div class="vert-sub">丙午年九月初八 · 霜降前夕</div>
+        <div class="vert-text">两姓联姻 一堂缔约<br>良缘永结 匹配同称</div>
+      </div>
+    </div>
+
+    <div class="song-photo">
+      <img src="assets/invite/cover.jpg" alt="婚礼双人定妆照" />
+    </div>
+
+    <div class="names-center">
+      <h1>陆予安 · 苏晚晴</h1>
+      <p>谨 詹 于 公 历 贰 零 贰 陆 年 十 月 十 八 日</p>
+    </div>
+
+    <div class="poem-block">
+      “嘉礼初成，良缘遂缔。谨备薄酌，敬邀至亲挚友于栖云湖晴岚厅共聚，见证烟火四季、岁岁欢愉。”
+    </div>
+
+    <div class="ritual-list">
+      <div class="ritual-item"><span><strong>拾时叁捌</strong> · 庭院奉茶迎宾</span><span>前庭花廊</span></div>
+      <div class="ritual-item"><span><strong>拾壹时壹捌</strong> · 执手合卺礼成</span><span>临湖草坪</span></div>
+      <div class="ritual-item"><span><strong>拾贰时零捌</strong> · 喜宴华筵开席</span><span>晴岚厅</span></div>
+    </div>
+
+    <div class="rsvp-box">
+      <input id="songGuest" type="text" placeholder="敬请芳名 · 以便留席" />
+      <button id="songBtn" type="button">呈上回帖</button>
+    </div>
+    <div class="song-reply" id="songReply"></div>
+  </div>
+
+  <footer class="footer-bar">
+    样片 03 · 新中式宋代花笺风（全彩无黑白） · <a href="index.html">查看同款定制报价 →</a>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('songBtn').addEventListener('click', () => {
+    const v = document.getElementById('songGuest').value.trim();
+    const reply = document.getElementById('songReply');
+    if (!v) { reply.style.display = 'block'; reply.textContent = '请先填上您的芳名。'; return; }
+    reply.style.display = 'block';
+    reply.textContent = `喜帖回执已收悉，谨为【${v}】贵客留座晴岚厅，届时敬候光临！`;
+  });
+</script>
+</body>
+</html>

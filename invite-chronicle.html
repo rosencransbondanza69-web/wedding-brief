@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>The Wedding Chronicle · 暖金婚讯报刊体请柬</title>
+<style>
+  :root {
+    --paper: #fbf6ee;
+    --outer: #e5dccf;
+    --ink: #2f4235;        /* 深橄榄绿替代纯黑，规避纯黑白 */
+    --muted: #6e786e;
+    --gold: #b48a5a;
+    --rose: #b86f64;
+    --sage-bg: #eef2ea;
+    --line: rgba(47, 66, 53, 0.22);
+    --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--outer);
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+  }
+  .news-shell {
+    max-width: 450px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--paper);
+    padding: 16px 16px 48px;
+    box-shadow: 0 24px 64px rgba(47, 66, 53, 0.14);
+  }
+  /* 顶部样片切换条 */
+  .style-nav {
+    display: flex;
+    gap: 6px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
+    border-bottom: 1px dashed var(--line);
+  }
+  .style-nav a {
+    font-size: 11px;
+    text-decoration: none;
+    color: var(--muted);
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--line);
+    background: #fffdf8;
+  }
+  .style-nav a.active {
+    background: var(--ink);
+    color: var(--paper);
+    border-color: var(--ink);
+  }
+
+  /* 报刊刊头 */
+  .masthead {
+    text-align: center;
+    border-top: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
+    padding: 10px 0 8px;
+    margin-bottom: 14px;
+  }
+  .masthead-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 5px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+  }
+  .masthead h1 {
+    font-family: Georgia, var(--serif);
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin: 0;
+    color: var(--ink);
+  }
+  .masthead-cn {
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--rose);
+    margin-top: 4px;
+  }
+
+  /* 头条主图（全彩暖调） */
+  .headline {
+    font-family: var(--serif);
+    font-size: 22px;
+    line-height: 1.35;
+    text-align: center;
+    margin: 10px 0 12px;
+    font-weight: 600;
+  }
+  .hero-img-box {
+    border: 1px solid var(--ink);
+    padding: 6px;
+    background: #fffdf8;
+    margin-bottom: 10px;
+  }
+  .hero-img-box img {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    object-fit: cover;
+    display: block;
+  }
+  .img-caption {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    padding-top: 6px;
+    font-family: var(--serif);
+  }
+
+  /* 双栏报刊排版 */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    margin: 16px 0;
+    font-size: 12.5px;
+  }
+  .col-box h3 {
+    font-family: var(--serif);
+    font-size: 14px;
+    margin: 0 0 6px;
+    color: var(--gold);
+    letter-spacing: 1px;
+  }
+  .col-box p { margin: 0; color: var(--ink); }
+  .col-box:first-child {
+    border-right: 1px solid var(--line);
+    padding-right: 12px;
+  }
+
+  /* 剪报插图 */
+  .clip-row {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 12px;
+    align-items: center;
+    margin: 16px 0;
+    padding: 12px;
+    background: var(--sage-bg);
+    border: 1px solid var(--line);
+  }
+  .clip-row img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    display: block;
+    border: 3px solid #fffdf8;
+  }
+  .clip-text {
+    font-family: var(--serif);
+    font-size: 12.5px;
+    line-height: 1.7;
+  }
+  .clip-text strong { color: var(--rose); display: block; margin-bottom: 4px; font-size: 13px; }
+
+  /* 剪报式日程与回执 */
+  .coupon-box {
+    border: 1.5px dashed var(--gold);
+    background: #fffdf8;
+    padding: 16px 14px;
+    margin-top: 18px;
+  }
+  .coupon-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+    margin-bottom: 12px;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .coupon-head span:last-child { font-size: 11px; color: var(--rose); font-family: var(--sans); }
+  .sched-line {
+    display: flex;
+    justify-content: space-between;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--line);
+    font-size: 13px;
+  }
+  .sched-line strong { color: var(--gold); font-family: var(--serif); }
+
+  .rsvp-row { display: flex; gap: 8px; margin-top: 12px; }
+  .rsvp-row input {
+    flex: 1;
+    padding: 9px 10px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    color: var(--ink);
+    font-size: 13px;
+    outline: none;
+  }
+  .rsvp-row button {
+    border: none;
+    background: var(--ink);
+    color: var(--paper);
+    padding: 9px 14px;
+    font-size: 12.5px;
+    cursor: pointer;
+    letter-spacing: 1px;
+  }
+  .reply-note {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--rose);
+    display: none;
+  }
+  .footer-bar {
+    text-align: center;
+    margin-top: 24px;
+    padding-top: 14px;
+    border-top: 2px solid var(--ink);
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .footer-bar a { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="news-shell">
+  <nav class="style-nav">
+    <a href="invitation.html">① 莫兰迪手账</a>
+    <a href="invite-chronicle.html" class="active">② 暖金报刊体</a>
+    <a href="invite-song.html">③ 宋韵花笺</a>
+    <a href="invite-passport.html">④ 爱情护照</a>
+  </nav>
+
+  <header class="masthead">
+    <div class="masthead-meta">
+      <span>VOL. 01 · SPECIAL EDITION</span>
+      <span>2026.10.18</span>
+      <span>ZHENGZHOU</span>
+    </div>
+    <h1>THE WEDDING CHRONICLE</h1>
+    <div class="masthead-cn">喜 讯 特 刊 · 陆 予 安 与 苏 晚 晴</div>
+  </header>
+
+  <h2 class="headline">历经一千八百天早晚相伴<br>他们决定把名字写进同一本户口簿</h2>
+
+  <div class="hero-img-box">
+    <img src="assets/invite/cover.jpg" alt="陆予安与苏晚晴" />
+    <div class="img-caption">图 / 2026 年秋，两人在花园露台试拍定妆瞬间（全彩暖调胶片）</div>
+  </div>
+
+  <div class="two-col">
+    <div class="col-box">
+      <h3>Ⅰ. 巷口初遇</h3>
+      <p>2021 年九月的傍晚下了阵细雨，苏晚晴嘴角沾了半点奶油没察觉，陆予安递过一张纸巾笑出声。整条街后来换过三次招牌，唯独这张桌子一直被两人记着。</p>
+    </div>
+    <div class="col-box">
+      <h3>Ⅱ. 诚挚邀约</h3>
+      <p>谨定于公历 2026 年 10 月 18 日（星期日）上午 11:18，在郑州栖云湖花园酒店晴岚厅举行草坪证婚与午宴，敬备薄酒，静候各位亲友莅临。</p>
+    </div>
+  </div>
+
+  <div class="clip-row">
+    <img src="assets/invite/story_01.jpg" alt="咖啡馆抓拍" />
+    <div class="clip-text">
+      <strong>编辑手记 · 烟火气</strong>
+      比起宏大的誓言，我们更想留住这种普通下午茶的笑声——这也是他们微电影里的第一幕。
+    </div>
+  </div>
+
+  <div class="coupon-box">
+    <div class="coupon-head">
+      <span>婚礼当日刊期表 · SCHEDULE</span>
+      <span>剪下留存</span>
+    </div>
+    <div class="sched-line"><span><strong>10:38</strong> 迎宾茶歇与拍立得签到</span><span>前庭草坪</span></div>
+    <div class="sched-line"><span><strong>11:18</strong> 草坪证婚与微电影首映</span><span>南侧花园</span></div>
+    <div class="sched-line"><span><strong>12:08</strong> 晴岚厅喜宴开席</span><span>一楼宴会厅</span></div>
+
+    <div class="rsvp-row">
+      <input id="guestInp" type="text" placeholder="输入您的姓名确认赴约..." />
+      <button id="rsvpBtn" type="button">登报确认</button>
+    </div>
+    <div class="reply-note" id="replyNote"></div>
+  </div>
+
+  <footer class="footer-bar">
+    样片 02 · 暖金婚讯报刊体（全彩无黑白） · <a href="index.html">查看同款定制报价 →</a>
+  </footer>
+</div>
+
+<script>
+  document.getElementById('rsvpBtn').addEventListener('click', () => {
+    const v = document.getElementById('guestInp').value.trim();
+    const note = document.getElementById('replyNote');
+    if (!v) { note.style.display = 'block'; note.textContent = '请先填写您的姓名再确认席位。'; return; }
+    note.style.display = 'block';
+    note.textContent = `已为【${v}】在 10 月 18 日晴岚厅预留席位，期待相见！`;
+  });
+</script>
+</body>
+</html>
