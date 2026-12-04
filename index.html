@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-<title>AI 婚礼影像全套定制 · 新人需求采集卡</title>
+<title>AI 婚礼影像定制 · 透明报价与需求采集卡</title>
 <style>
   :root {
     --bg: #f7f3ec;
@@ -13,6 +13,7 @@
     --rose: #c79c92;
     --rose-soft: #f9efec;
     --gold: #b48a5a;
+    --gold-soft: #f8f1e6;
     --ink: #2f332e;
     --muted: #7b7f78;
     --line: #e4ddd1;
@@ -21,7 +22,7 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0;
-    padding: 18px 12px 96px;
+    padding: 18px 12px 116px;
     background: #ece6dc;
     color: var(--ink);
     font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
@@ -38,9 +39,9 @@
   }
   .hero {
     text-align: center;
-    padding-bottom: 16px;
+    padding-bottom: 15px;
     border-bottom: 1px dashed var(--line);
-    margin-bottom: 16px;
+    margin-bottom: 14px;
   }
   .badge {
     display: inline-block;
@@ -87,6 +88,64 @@
     font-weight: 600;
   }
   .mini-btn:active { transform: scale(0.97); }
+
+  /* Price overview strip */
+  .price-overview {
+    background: linear-gradient(135deg, #fffdf9 0%, #f6efe4 100%);
+    border: 1px solid #dfd3c0;
+    border-radius: var(--radius);
+    padding: 13px 14px;
+    margin-bottom: 13px;
+  }
+  .po-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 9px;
+  }
+  .po-title {
+    font-size: 14px;
+    font-weight: 600;
+    font-family: "Songti SC", "SimSun", serif;
+    color: var(--ink);
+  }
+  .po-anchor {
+    font-size: 11.5px;
+    font-weight: 600;
+    color: #8f6336;
+    background: #efe2cf;
+    padding: 2px 9px;
+    border-radius: 999px;
+  }
+  .po-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 7px;
+    margin-bottom: 8px;
+  }
+  .po-tier {
+    background: var(--card);
+    border: 1px solid #e5dac9;
+    border-radius: 11px;
+    padding: 8px 6px;
+    text-align: center;
+  }
+  .po-tier.hot {
+    border-color: var(--rose);
+    background: #fff9f7;
+  }
+  .po-tier-name { font-size: 11.5px; color: var(--muted); }
+  .po-tier-price { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.25; margin: 2px 0; }
+  .po-tier.hot .po-tier-price { color: #a15a4c; }
+  .po-tier-note { font-size: 10.5px; color: var(--sage); }
+  .po-addons {
+    font-size: 11.5px;
+    color: var(--muted);
+    background: rgba(255,255,255,0.7);
+    border-radius: 9px;
+    padding: 6px 9px;
+    line-height: 1.5;
+  }
 
   .section {
     background: var(--card);
@@ -148,7 +207,7 @@
   .row2 {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 8px;
+    gap: 9px;
   }
   input[type="text"], textarea {
     width: 100%;
@@ -158,27 +217,25 @@
     padding: 9px 11px;
     font-size: 13px;
     color: var(--ink);
-    outline: none;
     font-family: inherit;
-    transition: border-color 0.2s;
+    outline: none;
   }
   input[type="text"]:focus, textarea:focus {
     border-color: var(--sage);
     background: #fff;
   }
-  textarea { resize: vertical; min-height: 62px; }
+  textarea { min-height: 66px; resize: vertical; }
 
-  /* Choice cards */
   .choices { display: flex; flex-direction: column; gap: 8px; }
   .choice-card {
     border: 1px solid var(--line);
     background: #fcfaf6;
     border-radius: 12px;
-    padding: 10px 12px;
-    cursor: pointer;
+    padding: 10px 11px;
     display: flex;
     align-items: flex-start;
     gap: 10px;
+    cursor: pointer;
     transition: all 0.15s;
   }
   .choice-card.active {
@@ -189,10 +246,18 @@
     border-color: var(--rose);
     background: var(--rose-soft);
   }
-  .dot, .chk {
+  .choice-body { flex: 1; min-width: 0; }
+  .choice-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .chk, .dot {
     width: 18px;
     height: 18px;
-    border: 1.5px solid #b8b5ad;
+    border: 1.5px solid #bfc6bc;
+    border-radius: 5px;
     flex-shrink: 0;
     margin-top: 2px;
     display: inline-flex;
@@ -201,52 +266,76 @@
     background: #fff;
   }
   .dot { border-radius: 50%; }
-  .chk { border-radius: 5px; font-size: 11px; color: #fff; font-weight: bold; }
+  .choice-card.active .chk {
+    background: var(--sage);
+    border-color: var(--sage);
+  }
+  .choice-card.gift.active .chk {
+    background: var(--rose);
+    border-color: var(--rose);
+  }
+  .choice-card.active .chk::after {
+    content: "✓";
+    color: #fff;
+    font-size: 11px;
+    font-weight: 700;
+  }
   .choice-card.active .dot {
     border-color: var(--sage);
-    background: var(--sage);
+    background: #fff;
   }
   .choice-card.active .dot::after {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
-    background: #fff;
-  }
-  .choice-card.active .chk {
-    border-color: var(--sage);
     background: var(--sage);
   }
-  .choice-card.gift.active .chk {
-    border-color: var(--rose);
-    background: var(--rose);
+  .choice-main { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .choice-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .price-tag {
+    flex-shrink: 0;
+    font-size: 12px;
+    font-weight: 700;
+    color: #8f6336;
+    background: var(--gold-soft);
+    border: 1px solid #e6d5bc;
+    padding: 2px 8px;
+    border-radius: 999px;
+    white-space: nowrap;
   }
-  .choice-card.active .chk::after { content: "✓"; }
-  .choice-main {
-    font-size: 13px;
-    font-weight: 600;
-    display: flex;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 6px;
+  .price-tag.free {
+    color: #9e6255;
+    background: #fff;
+    border-color: #e4c6be;
+  }
+  .price-tag s {
+    font-weight: 400;
+    color: #a5a098;
+    margin-right: 3px;
+    font-size: 10.5px;
+  }
+
+  .tag-bundle {
+    font-size: 10.5px;
+    color: var(--sage);
+    background: #fff;
+    border: 1px solid #cad3c6;
+    padding: 1px 6px;
+    border-radius: 999px;
+    margin-left: 4px;
+    font-weight: 500;
   }
   .tag-gift {
     font-size: 10.5px;
-    font-weight: 600;
     color: #9e6255;
-    background: #f4ded8;
-    padding: 1px 7px;
+    background: #fff;
+    border: 1px solid #e4c6be;
+    padding: 1px 6px;
     border-radius: 999px;
+    margin-left: 4px;
+    font-weight: 500;
   }
-  .tag-bundle {
-    font-size: 10.5px;
-    font-weight: 600;
-    color: #4f634c;
-    background: #dce6da;
-    padding: 1px 7px;
-    border-radius: 999px;
-  }
-  .choice-desc { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
   /* Pill tags */
   .pills { display: flex; flex-wrap: wrap; gap: 7px; }
@@ -307,7 +396,7 @@
     font-size: 12px;
     white-space: pre-wrap;
     color: #3a3e39;
-    max-height: 300px;
+    max-height: 320px;
     overflow-y: auto;
   }
   .btn-primary {
@@ -340,37 +429,66 @@
     align-items: flex-start;
     gap: 10px;
   }
-  .service-name {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--ink);
-  }
-  .service-sub {
-    font-size: 11.5px;
-    color: var(--muted);
-    margin-top: 2px;
-  }
+  .service-name { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .service-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
   .service-badge {
     flex-shrink: 0;
-    font-size: 11px;
-    font-weight: 600;
-    padding: 2px 8px;
+    font-size: 11.5px;
+    font-weight: 700;
+    padding: 3px 9px;
     border-radius: 999px;
-    background: var(--sage-soft);
-    color: var(--sage);
+    background: var(--gold-soft);
+    color: #8f6336;
     margin-top: 2px;
+    white-space: nowrap;
   }
   .service-badge.gift {
     background: var(--rose-soft);
     color: #9e6255;
   }
 
+  /* Sticky bottom quote bar */
+  .quote-bar {
+    position: fixed;
+    left: 50%;
+    bottom: 10px;
+    transform: translateX(-50%);
+    width: min(460px, calc(100% - 20px));
+    background: rgba(47, 51, 46, 0.96);
+    backdrop-filter: blur(8px);
+    color: #fff;
+    border-radius: 18px;
+    padding: 10px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: 0 12px 32px rgba(28, 32, 27, 0.28);
+    z-index: 90;
+  }
+  .qb-left { min-width: 0; }
+  .qb-price { font-size: 18px; font-weight: 700; color: #f7dfc1; line-height: 1.2; }
+  .qb-price span { font-size: 12px; font-weight: 400; color: #d5cfc4; margin-right: 4px; }
+  .qb-detail { font-size: 11px; color: #c9c3b8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qb-btn {
+    flex-shrink: 0;
+    border: none;
+    background: var(--rose);
+    color: #fff;
+    font-size: 13px;
+    font-weight: 600;
+    padding: 9px 14px;
+    border-radius: 12px;
+    cursor: pointer;
+  }
+  .qb-btn:active { transform: scale(0.97); }
+
   .toast {
     position: fixed;
     left: 50%;
-    bottom: 26px;
+    bottom: 78px;
     transform: translateX(-50%) translateY(20px);
-    background: rgba(47, 51, 46, 0.94);
+    background: rgba(47, 51, 46, 0.96);
     color: #fff;
     padding: 10px 18px;
     border-radius: 999px;
@@ -387,69 +505,119 @@
 
 <div class="phone-shell">
   <div class="hero">
-    <div class="badge">AI WEDDING STUDIO · BRIEF</div>
-    <h1>AI 婚礼影像定制 · 新人采集卡</h1>
-    <p class="sub">先勾想定制的项目（下方会自动展开对应题目），填一两句话<br>约 3 分钟填完，一键复制发回微信即可开始定制</p>
+    <div class="badge">AI WEDDING STUDIO · 透明报价单</div>
+    <h1>AI 婚礼影像定制 · 对外报价采集卡</h1>
+    <p class="sub">明码标价 · 按需勾选下方自动算总价<br>约 3 分钟填完，一键复制【含报价需求单】发微信即可定档</p>
     <div class="demo-bar">
-      <button type="button" class="mini-btn accent" onclick="selectAllBundle()">一键选全套爆款套餐</button>
+      <button type="button" class="mini-btn accent" onclick="selectAllBundle()">一键选高定全套</button>
       <button type="button" class="mini-btn" onclick="fillDemo()">填入示例看看</button>
       <button type="button" class="mini-btn" onclick="resetForm()">清空重填</button>
     </div>
   </div>
 
+  <!-- 0. 顶部透明报价速览 -->
+  <div class="price-overview">
+    <div class="po-head">
+      <span class="po-title">💎 对外统一报价速览</span>
+      <span class="po-anchor">微电影 40元/秒 · 60秒起做</span>
+    </div>
+    <div class="po-grid">
+      <div class="po-tier">
+        <div class="po-tier-name">1分钟标准版</div>
+        <div class="po-tier-price">¥2,400</div>
+        <div class="po-tier-note">赠请柬+誓言</div>
+      </div>
+      <div class="po-tier hot">
+        <div class="po-tier-name">3分钟精华版</div>
+        <div class="po-tier-price">¥5,880</div>
+        <div class="po-tier-note">约82折 · 再赠歌曲</div>
+      </div>
+      <div class="po-tier">
+        <div class="po-tier-name">5分钟全案版</div>
+        <div class="po-tier-price">¥8,880</div>
+        <div class="po-tier-note">约74折 · 全赠旗舰</div>
+      </div>
+    </div>
+    <div class="po-addons">
+      单项可单买：莫兰迪电子请柬 <strong>¥199</strong>（拍微电影免费送）｜仪式誓言 <strong>¥99</strong>（随单送）｜AI 专属歌曲 <strong>¥299</strong>｜歌曲+MV <strong>¥699</strong>（随微电影加购仅 <strong>¥399</strong>）｜AI 跨时空定妆照 <strong>¥299/套</strong>
+    </div>
+  </div>
+
   <!-- 1. 想要定制的产品与随单赠品 -->
   <div class="section">
-    <div class="sec-title"><span class="sec-num">1</span>你们想要哪些定制内容？ <span class="hint">（可多选）</span></div>
+    <div class="sec-title"><span class="sec-num">1</span>选择定制项目 <span class="hint">（勾选即自动算价）</span></div>
 
     <div class="field">
       <label class="q">核心定制项目</label>
       <div class="choices" id="mainProducts">
         <div class="choice-card active" data-prod="film" onclick="toggleProd(this)">
           <span class="chk"></span>
-          <div>
-            <div class="choice-main">AI 婚礼微电影定制 <span class="tag-bundle">主推</span></div>
-            <div class="choice-desc">把你们的真实经历/奇幻三生故事拍成电影感短片，仪式前大屏播放</div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">AI 婚礼微电影定制 <span class="tag-bundle">主推</span></div>
+              <span class="price-tag" id="badge-film">¥2,400 起</span>
+            </div>
+            <div class="choice-desc">按 40元/秒 计价（60秒起做），把真实经历或三生奇幻故事拍成 1080P 大屏电影</div>
           </div>
         </div>
+
         <div class="choice-card active" data-prod="songmv" onclick="toggleProd(this)">
           <span class="chk"></span>
-          <div>
-            <div class="choice-main">AI 专属歌曲 + 配套 MV 定制 <span class="tag-bundle">配套组合</span></div>
-            <div class="choice-desc">把你们的名字、地名和恋爱故事写进歌里，同步剪成专属 MV</div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">AI 专属歌曲 + 配套 MV</div>
+              <span class="price-tag" id="badge-songmv"><s>¥699</s> 加购 ¥399</span>
+            </div>
+            <div class="choice-desc">把你们的名字、地名与恋爱密码写进原创歌并剪成 MV（单买 ¥699，5分钟版直接含赠）</div>
           </div>
         </div>
+
         <div class="choice-card" data-prod="songonly" onclick="toggleProd(this)">
           <span class="chk"></span>
-          <div>
-            <div class="choice-main">仅定制 AI 专属婚礼歌曲</div>
-            <div class="choice-desc">纯音频定制，适合用作婚礼入场曲、敬酒BGM或朋友圈配乐</div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">仅定制 AI 专属婚礼歌曲</div>
+              <span class="price-tag" id="badge-songonly">¥299</span>
+            </div>
+            <div class="choice-desc">纯音频定制，适合用作入场曲/敬酒BGM（选3分钟及以上微电影免费赠送）</div>
           </div>
         </div>
       </div>
     </div>
 
     <div class="field">
-      <label class="q">随单配套 / 惊喜附赠项目 <span class="hint">（可勾选一起准备）</span></label>
+      <label class="q">配套服务与衍生加购 <span class="hint">（拍微电影多项目自动免单）</span></label>
       <div class="choices" id="giftProducts">
         <div class="choice-card gift active" data-prod="invite" onclick="toggleProd(this)">
           <span class="chk"></span>
-          <div>
-            <div class="choice-main">莫兰迪手写风 · 网页电子请柬 <span class="tag-gift">可随单赠送</span></div>
-            <div class="choice-desc">含专属新人照排版、翻页动画、酒店地址与宾客回执收集</div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">莫兰迪手写风 · 网页电子请柬</div>
+              <span class="price-tag free" id="badge-invite">随单 ¥0（单买¥199）</span>
+            </div>
+            <div class="choice-desc">专属新人照排版、翻页动画、地图导航与宾客回执收集</div>
           </div>
         </div>
+
         <div class="choice-card gift active" data-prod="speech" onclick="toggleProd(this)">
           <span class="chk"></span>
-          <div>
-            <div class="choice-main">新人双方 · 仪式致辞 / 誓言定制 <span class="tag-gift">可随单赠送</span></div>
-            <div class="choice-desc">根据你们的真实故事定制不尴尬、好念又有共鸣的双人誓言稿</div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">新人双方 · 仪式致辞 / 誓言定制</div>
+              <span class="price-tag free" id="badge-speech">随单 ¥0（单买¥99）</span>
+            </div>
+            <div class="choice-desc">根据真实故事撰写自然不尬的双人誓言稿</div>
           </div>
         </div>
+
         <div class="choice-card gift" data-prod="portrait" onclick="toggleProd(this)">
           <span class="chk"></span>
-          <div>
-            <div class="choice-main">AI 跨时空婚纱定妆照（汉服/民国/韩系） <span class="tag-gift">衍生加购</span></div>
-            <div class="choice-desc">不用去影楼折腾，生成同一对人脸的多套高清定妆照做迎宾海报</div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">AI 跨时空婚纱定妆照（6张/套）</div>
+              <span class="price-tag" id="badge-portrait">¥299 / 套</span>
+            </div>
+            <div class="choice-desc">汉服/民国/韩系任选1套，不用去影楼折腾，可做迎宾海报（5分钟版含赠1套）</div>
           </div>
         </div>
       </div>
@@ -475,30 +643,58 @@
     </div>
   </div>
 
-  <!-- 3A. 微电影专属设置（勾选 film 显示） -->
+  <!-- 3A. 微电影专属设置 -->
   <div class="section conditional" id="sec-film">
-    <div class="sec-title"><span class="sec-num">3</span>微电影规格与画面风格</div>
+    <div class="sec-title"><span class="sec-num">3</span>微电影规格与阶梯报价</div>
+
     <div class="field">
-      <label class="q">片子时长与用途 <span class="hint">（1分钟起做，长片享阶梯优惠）</span></label>
+      <label class="q">选择片长与对应套餐价 <span class="hint">（基准 40元/秒，长片享阶梯优惠）</span></label>
       <div class="choices" data-radio="duration">
-        <div class="choice-card active" data-val="1分钟 · 标准高定版（60秒起做）">
+        <div class="choice-card active" data-val="1分钟 · 标准高定版（60秒）" data-price="2400" data-tier="1min">
           <span class="dot"></span>
-          <div><div class="choice-main">1 分钟 · 标准高定版 <span class="tag-bundle">60秒起做</span></div><div class="choice-desc">节奏紧凑有记忆点，适合仪式开场或请柬高光展示</div></div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">1 分钟 · 标准高定版（60秒）</div>
+              <span class="price-tag">¥2,400</span>
+            </div>
+            <div class="choice-desc">40元/秒基准价｜节奏紧凑，赠电子请柬 + 仪式誓言</div>
+          </div>
         </div>
-        <div class="choice-card" data-val="3分钟 · 剧情精华版（180秒 · 长片享优惠）">
+
+        <div class="choice-card" data-val="3分钟 · 剧情精华版（180秒）" data-price="5880" data-tier="3min">
           <span class="dot"></span>
-          <div><div class="choice-main">3 分钟 · 剧情精华版 <span class="tag-bundle">长片优惠</span></div><div class="choice-desc">相识→相爱→求婚起承转合完整，宾客坐下刚好看完</div></div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">3 分钟 · 剧情精华版（180秒）</div>
+              <span class="price-tag"><s>¥7,200</s> ¥5,880</span>
+            </div>
+            <div class="choice-desc">折合32.6元/秒，立省¥1,320｜再赠AI专属婚礼歌曲 + 请柬 + 誓言</div>
+          </div>
         </div>
-        <div class="choice-card" data-val="5分钟 · 人生全案版（300秒 · 完整五幕剧情）">
+
+        <div class="choice-card" data-val="5分钟 · 人生全案版（300秒）" data-price="8880" data-tier="5min">
           <span class="dot"></span>
-          <div><div class="choice-main">5 分钟 · 人生全案版 <span class="tag-bundle">高定旗舰</span></div><div class="choice-desc">五幕完整人生故事，含现实磨合反转与婚礼现场高光</div></div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">5 分钟 · 人生全案版（300秒）</div>
+              <span class="price-tag"><s>¥12,000</s> ¥8,880</span>
+            </div>
+            <div class="choice-desc">折合29.6元/秒，立省¥3,120｜全赠歌曲+MV、请柬、誓言、定妆照1套</div>
+          </div>
         </div>
-        <div class="choice-card" data-val="自定义">
+
+        <div class="choice-card" data-val="自定义" data-price="0" data-tier="custom">
           <span class="dot"></span>
-          <div><div class="choice-main">其他 · 自定义时长或用途</div><div class="choice-desc">比如分上下两集、迎宾循环或其他特定时长</div></div>
+          <div class="choice-body">
+            <div class="choice-top">
+              <div class="choice-main">其他 · 自定义秒数 / 特殊需求</div>
+              <span class="price-tag">按 40元/秒 核价</span>
+            </div>
+            <div class="choice-desc">如 90秒迎宾片、双集上下篇等，填秒数后按实际核价</div>
+          </div>
         </div>
       </div>
-      <input type="text" id="customDuration" class="hidden" style="margin-top:8px;" placeholder="请填写想要的时长与用途（例：90秒，迎宾大屏循环播放）" oninput="renderPreview()" />
+      <input type="text" id="customDuration" class="hidden" style="margin-top:8px;" placeholder="请填写想要的时长（例：90秒，约¥3,600）" oninput="renderPreview()" />
     </div>
 
     <div class="field">
@@ -506,22 +702,22 @@
       <div class="choices" data-radio="storyStyle">
         <div class="choice-card active" data-val="A. 电影纪实风（真实还原初遇、日常与感动）">
           <span class="dot"></span>
-          <div><div class="choice-main">A. 电影纪实风</div><div class="choice-desc">最贴近你们真实经历，代入感强、易感动</div></div>
+          <div class="choice-body"><div class="choice-main">A. 电影纪实风</div><div class="choice-desc">最贴近你们真实经历，代入感强、易感动</div></div>
         </div>
         <div class="choice-card" data-val="B. 浪漫奇幻 / 宿命感（三生三世 / 时间倒带）">
           <span class="dot"></span>
-          <div><div class="choice-main">B. 浪漫奇幻 / 宿命感</div><div class="choice-desc">实拍拍不到的大场面，有视觉记忆点</div></div>
+          <div class="choice-body"><div class="choice-main">B. 浪漫奇幻 / 宿命感</div><div class="choice-desc">实拍拍不到的大场面，有视觉记忆点</div></div>
         </div>
         <div class="choice-card" data-val="C. 轻松喜剧 / 甜宠日常（欢快撒糖、带点吐槽）">
           <span class="dot"></span>
-          <div><div class="choice-main">C. 轻松喜剧 / 甜宠日常</div><div class="choice-desc">气氛轻松热闹，现场笑声不断</div></div>
+          <div class="choice-body"><div class="choice-main">C. 轻松喜剧 / 甜宠日常</div><div class="choice-desc">气氛轻松热闹，现场笑声不断</div></div>
         </div>
         <div class="choice-card" data-val="自定义">
           <span class="dot"></span>
-          <div><div class="choice-main">D. 其他 · 自定义故事风格</div><div class="choice-desc">有自己想模仿的剧情或特定题材</div></div>
+          <div class="choice-body"><div class="choice-main">D. 其他 · 自定义故事风格</div><div class="choice-desc">有自己想模仿的剧情或特定题材</div></div>
         </div>
       </div>
-      <input type="text" id="customStoryStyle" class="hidden" style="margin-top:8px;" placeholder="请简述你们想要的故事风格（例：像某部电影的悬疑反转风）" oninput="renderPreview()" />
+      <input type="text" id="customStoryStyle" class="hidden" style="margin-top:8px;" placeholder="请简述你们想要的故事风格" oninput="renderPreview()" />
     </div>
 
     <div class="field">
@@ -533,16 +729,16 @@
         <span class="pill" data-val="中式汉婚 / 民国风">中式汉婚 / 民国风</span>
         <span class="pill" data-val="电影级锐利高画质（60帧/4K质感）">电影级高画质/60帧</span>
       </div>
-      <input type="text" id="customVisual" style="margin-top:8px;" placeholder="自填画质/色调偏好（选填，例：想要暗调高级质感 / 柯达胶片颗粒感）" oninput="renderPreview()" />
+      <input type="text" id="customVisual" style="margin-top:8px;" placeholder="自填画质/色调偏好（选填）" oninput="renderPreview()" />
     </div>
 
     <div class="field">
       <label class="q">对标参考视频 / 模板链接 <span class="hint">（选填 · 抖音/小红书分享口令或网址）</span></label>
-      <textarea id="refLink" placeholder="有看中的爆款视频或模板，直接把抖音/小红书分享链接或口令粘在这里，我们照着这个感觉做～" oninput="renderPreview()"></textarea>
+      <textarea id="refLink" placeholder="有看中的爆款视频或模板，直接把分享链接粘在这里～" oninput="renderPreview()"></textarea>
     </div>
   </div>
 
-  <!-- 3B. AI 专属歌曲 & MV 设置（勾选 songmv 或 songonly 显示） -->
+  <!-- 3B. AI 专属歌曲 & MV 设置 -->
   <div class="section conditional" id="sec-song">
     <div class="sec-title"><span class="sec-num">♫</span>AI 专属歌曲 & MV 定制偏好</div>
     <div class="field">
@@ -553,7 +749,7 @@
         <span class="pill" data-val="古风国潮（适合三生三世/汉婚）">古风国潮</span>
         <span class="pill" data-val="轻快甜歌（R&B/日常撒糖）">轻快甜歌</span>
       </div>
-      <input type="text" id="customSongRef" style="margin-top:8px;" placeholder="或直接填参考歌曲/抖音BGM链接（选填，例：想要类似《某某》的曲风）" oninput="renderPreview()" />
+      <input type="text" id="customSongRef" style="margin-top:8px;" placeholder="或直接填参考歌曲链接（选填）" oninput="renderPreview()" />
     </div>
     <div class="field">
       <label class="q">演唱声线 <span class="hint">（单选）</span></label>
@@ -565,11 +761,11 @@
     </div>
     <div class="field">
       <label class="q">歌词里一定要出现的“专属密码” <span class="hint">（地名 / 昵称 / 宠物 / 纪念日）</span></label>
-      <input type="text" id="songKeywords" placeholder="例：郑州东风路、2021年11月、小橘猫“年糕”、那把透明雨伞" oninput="renderPreview()" />
+      <input type="text" id="songKeywords" placeholder="例：郑州东风路、2021年11月、小橘猫年糕" oninput="renderPreview()" />
     </div>
   </div>
 
-  <!-- 3C. 莫兰迪电子请柬设置（勾选 invite 显示） -->
+  <!-- 3C. 莫兰迪电子请柬设置 -->
   <div class="section conditional gift-sec" id="sec-invite">
     <div class="sec-title"><span class="sec-num rose">💌</span>莫兰迪电子请柬信息</div>
     <div class="field">
@@ -591,7 +787,7 @@
     </div>
   </div>
 
-  <!-- 3D. 新人双方致辞定制（勾选 speech 显示） -->
+  <!-- 3D. 新人双方致辞定制 -->
   <div class="section conditional gift-sec" id="sec-speech">
     <div class="sec-title"><span class="sec-num rose">🎙</span>新人双方致辞 / 誓言定制</div>
     <div class="field">
@@ -608,9 +804,9 @@
     </div>
   </div>
 
-  <!-- 4. 你们的真实故事（全套共用素材库） -->
+  <!-- 4. 你们的真实故事 -->
   <div class="section">
-    <div class="sec-title"><span class="sec-num">4</span>你们的真实故事 <span class="hint">（写一遍，微电影/歌词/致辞共用）</span></div>
+    <div class="sec-title"><span class="sec-num">4</span>你们的真实故事 <span class="hint">（写一遍，全套共用）</span></div>
 
     <div class="field">
       <label class="q">怎么认识的？ <span class="hint">（时间 / 地点 / 第一眼印象）</span></label>
@@ -629,7 +825,7 @@
         <span class="pill" data-val="吵架后和好">吵架和好</span>
         <span class="pill" data-val="旅行/海边求婚">浪漫求婚</span>
       </div>
-      <textarea id="momentDetail" placeholder="补充 1~2 件只有你们懂的小事（例：一起拼书架拼到凌晨两点还装反了）" oninput="renderPreview()"></textarea>
+      <textarea id="momentDetail" placeholder="补充 1~2 件只有你们懂的小事" oninput="renderPreview()"></textarea>
     </div>
 
     <div class="field">
@@ -655,7 +851,7 @@
           <span id="recStatus" style="font-size:12px;color:var(--muted);">未录音</span>
         </div>
         <div id="audioPlayerWrap"></div>
-        <div class="voice-tip">提示：若微信内浏览器限制麦克风，可在复制需求单后直接在微信里“按住说话”发原声语音，效果一样清晰。</div>
+        <div class="voice-tip">提示：若微信内浏览器限制麦克风，可在复制需求单后直接在微信里“按住说话”发原声语音。</div>
       </div>
     </div>
   </div>
@@ -673,73 +869,80 @@
     </div>
     <div class="field">
       <label class="q">雷区 / 不能出现的元素 <span class="hint">（选填）</span></label>
-      <input type="text" id="taboo" placeholder="例：不要暗沉雨夜、长辈尽量背影/侧面、别提某旧地名" oninput="renderPreview()" />
+      <input type="text" id="taboo" placeholder="例：不要暗沉雨夜、长辈尽量背影/侧面" oninput="renderPreview()" />
     </div>
   </div>
 
   <!-- 6. 实时生成需求单 + 一键复制 -->
   <div class="section">
-    <div class="sec-title"><span class="sec-num">6</span>生成需求单 · 一键发微信</div>
+    <div class="sec-title"><span class="sec-num">6</span>生成需求单与报价明细 · 一键发微信</div>
     <div class="preview-box" id="previewBox"></div>
-    <button type="button" class="btn-primary" onclick="copyToWechat()">一键复制完整需求单到微信</button>
+    <button type="button" class="btn-primary" onclick="copyToWechat()">一键复制【需求单+报价明细】到微信</button>
   </div>
 
-  <!-- 7. 全套可提供服务一览 -->
+  <!-- 7. 交付标准与服务说明 -->
   <div class="section">
-    <div class="sec-title"><span class="sec-num rose">✦</span>我们能提供的全部定制服务一览</div>
+    <div class="sec-title"><span class="sec-num rose">✦</span>服务报价明细与交付标准</div>
     <div class="service-grid">
       <div class="service-item">
         <div>
           <div class="service-name">🎬 AI 婚礼微电影全案定制（1 / 3 / 5 分钟）</div>
-          <div class="service-sub">1 分钟起做，长片享阶梯优惠；含一对一剧情策划、人物面部一致、大屏 1080P 60帧精剪</div>
+          <div class="service-sub">40元/秒起，60秒起做；3分钟折合32.6元/秒，5分钟折合29.6元/秒；含剧情策划、面部一致、1080P 60帧交付</div>
         </div>
-        <span class="service-badge">核心主品</span>
+        <span class="service-badge">¥2,400 起</span>
       </div>
       <div class="service-item">
         <div>
           <div class="service-name">🎵 AI 专属婚礼歌曲 + 配套 MV</div>
-          <div class="service-sub">将新人名字、恋爱地名、定情信物写进原创词曲，并配专属动态 MV 画面</div>
+          <div class="service-sub">单买歌曲 ¥299、歌曲+MV ¥699；订微电影配套加购歌曲+MV 仅需 ¥399（5分钟全案版免费含赠）</div>
         </div>
-        <span class="service-badge">配套推荐</span>
+        <span class="service-badge">¥299 / ¥399</span>
       </div>
       <div class="service-item">
         <div>
           <div class="service-name">💌 莫兰迪手写风 · 网页电子请柬</div>
-          <div class="service-sub">手机端翻页动画 + 一键地图导航 + 宾客回执，可单独定制，拍微电影套餐可随单赠送</div>
+          <div class="service-sub">单买 ¥199；含专属新人照排版、翻页动画、地图导航与宾客回执，订微电影任意档位免费赠送</div>
         </div>
-        <span class="service-badge gift">可单买 / 赠送</span>
+        <span class="service-badge gift">单买¥199 / 随单送</span>
       </div>
       <div class="service-item">
         <div>
           <div class="service-name">🎙 新人双方仪式致辞 / 誓言定制</div>
-          <div class="service-sub">拒绝千篇一律模板，结合你们的真实故事写出好念、走心又不尬的仪式誓言</div>
+          <div class="service-sub">单买 ¥99；拒绝网络千篇一律模板，结合真实经历撰写，订微电影免费赠送</div>
         </div>
-        <span class="service-badge gift">可随单赠送</span>
+        <span class="service-badge gift">单买¥99 / 随单送</span>
       </div>
       <div class="service-item">
         <div>
-          <div class="service-name">🖼 AI 跨时空婚纱定妆照（汉服 / 民国 / 韩系）</div>
-          <div class="service-sub">无需折腾去影楼，用同一对新人底照生成多套高清礼服定妆照，可用于迎宾海报与请柬</div>
+          <div class="service-name">🖼 AI 跨时空婚纱定妆照（6张/套）</div>
+          <div class="service-sub">汉服/民国/韩系任选，高清可做迎宾大海报；加购 ¥299/套，订 5 分钟旗舰版免费赠送 1 套</div>
         </div>
-        <span class="service-badge">衍生加购</span>
-      </div>
-      <div class="service-item">
-        <div>
-          <div class="service-name">🔗 爆款风格对标复刻 & 现场大屏适配</div>
-          <div class="service-sub">发来喜欢的抖音/小红书模板链接即可对标节奏与色调，交付符合婚礼现场 LED 大屏规格的成片</div>
-        </div>
-        <span class="service-badge">专属保障</span>
+        <span class="service-badge">¥299 / 套</span>
       </div>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast">已复制！打开微信粘贴发送即可</div>
+<!-- 底部悬浮实时算价条 -->
+<div class="quote-bar">
+  <div class="qb-left">
+    <div class="qb-price"><span>预估总价</span><strong id="qbTotal">¥2,799</strong></div>
+    <div class="qb-detail" id="qbDetail">已含赠品：电子请柬+誓言（省¥298）</div>
+  </div>
+  <button type="button" class="qb-btn" onclick="copyToWechat()">复制发微信</button>
+</div>
+
+<div class="toast" id="toast">已复制需求单与报价！打开微信粘贴发送即可</div>
 
 <script>
+  const urlParams = new URLSearchParams(window.location.search);
+  const channelRef = (urlParams.get('from') || urlParams.get('ref') || '').trim();
+
   const state = {
     products: new Set(['film', 'songmv', 'invite', 'speech']),
-    duration: '1分钟 · 标准高定版（60秒起做）',
+    duration: '1分钟 · 标准高定版（60秒）',
+    durationTier: '1min',
+    durationPrice: 2400,
     storyStyle: 'A. 电影纪实风（真实还原初遇、日常与感动）',
     visual: ['韩系清透柔光'],
     songGenre: '温柔民谣（吉他/叙述感）',
@@ -752,20 +955,125 @@
     hasRecording: false
   };
 
-  const PROD_LABELS = {
-    film: '🎬 AI 婚礼微电影定制',
-    songmv: '🎵 AI 专属歌曲 + 配套 MV 定制',
-    songonly: '🎧 仅定制 AI 专属婚礼歌曲',
-    invite: '💌 莫兰迪手写风电子请柬（随单附赠/配套）',
-    speech: '🎙 新人双方仪式致辞/誓言定制（随单附赠）',
-    portrait: '🖼 AI 跨时空婚纱定妆照（衍生加购）'
-  };
+  function calcQuote() {
+    const hasFilm = state.products.has('film');
+    const tier = state.durationTier;
+    const isCustomDur = hasFilm && tier === 'custom';
+
+    let items = [];
+    let total = 0;
+    let saved = 0;
+
+    if (hasFilm) {
+      if (tier === '1min') {
+        total += 2400;
+        items.push('AI婚礼微电影（1分钟标准版）：¥2,400');
+      } else if (tier === '3min') {
+        total += 5880;
+        saved += 1320;
+        items.push('AI婚礼微电影（3分钟精华版）：¥5,880（原¥7,200，阶梯立省¥1,320）');
+      } else if (tier === '5min') {
+        total += 8880;
+        saved += 3120;
+        items.push('AI婚礼微电影（5分钟全案版）：¥8,880（原¥12,000，阶梯立省¥3,120）');
+      } else {
+        items.push('AI婚礼微电影（自定义时长）：按 40元/秒 核价');
+      }
+    }
+
+    if (state.products.has('songmv')) {
+      if (hasFilm && tier === '5min') {
+        saved += 699;
+        items.push('AI专属歌曲+MV：¥0（5分钟全案版含赠，原¥699）');
+      } else if (hasFilm) {
+        total += 399;
+        saved += 300;
+        items.push('AI专属歌曲+MV：¥399（随微电影配套加购价，原¥699）');
+      } else {
+        total += 699;
+        items.push('AI专属歌曲+MV：¥699');
+      }
+    } else if (state.products.has('songonly')) {
+      if (hasFilm && (tier === '3min' || tier === '5min')) {
+        saved += 299;
+        items.push('AI专属婚礼歌曲：¥0（3分钟及以上套餐含赠，原¥299）');
+      } else {
+        total += 299;
+        items.push('AI专属婚礼歌曲（纯音频）：¥299');
+      }
+    }
+
+    if (state.products.has('invite')) {
+      if (hasFilm) {
+        saved += 199;
+        items.push('莫兰迪网页电子请柬：¥0（订微电影免费送，单买¥199）');
+      } else {
+        total += 199;
+        items.push('莫兰迪网页电子请柬：¥199');
+      }
+    }
+
+    if (state.products.has('speech')) {
+      if (hasFilm) {
+        saved += 99;
+        items.push('新人双方仪式誓言定制：¥0（随单免费送，单买¥99）');
+      } else {
+        total += 99;
+        items.push('新人双方仪式誓言定制：¥99');
+      }
+    }
+
+    if (state.products.has('portrait')) {
+      if (hasFilm && tier === '5min') {
+        saved += 299;
+        items.push('AI跨时空婚纱定妆照（6张/套）：¥0（5分钟旗舰版含赠1套，原¥299）');
+      } else {
+        total += 299;
+        items.push('AI跨时空婚纱定妆照（6张/套）：¥299');
+      }
+    }
+
+    // Update dynamic price badges on cards
+    const bFilm = document.getElementById('badge-film');
+    if (tier === '1min') bFilm.innerHTML = '¥2,400';
+    else if (tier === '3min') bFilm.innerHTML = '<s>¥7,200</s> ¥5,880';
+    else if (tier === '5min') bFilm.innerHTML = '<s>¥12,000</s> ¥8,880';
+    else bFilm.innerHTML = '40元/秒 核价';
+
+    const bSongMv = document.getElementById('badge-songmv');
+    if (hasFilm && tier === '5min') bSongMv.innerHTML = '5分钟版 ¥0 含赠';
+    else if (hasFilm) bSongMv.innerHTML = '<s>¥699</s> 加购 ¥399';
+    else bSongMv.innerHTML = '¥699';
+
+    const bSongOnly = document.getElementById('badge-songonly');
+    bSongOnly.innerHTML = (hasFilm && (tier === '3min' || tier === '5min')) ? '长片版 ¥0 含赠' : '¥299';
+
+    document.getElementById('badge-invite').innerHTML = hasFilm ? '随单 ¥0（单买¥199）' : '¥199';
+    document.getElementById('badge-speech').innerHTML = hasFilm ? '随单 ¥0（单买¥99）' : '¥99';
+    document.getElementById('badge-portrait').innerHTML = (hasFilm && tier === '5min') ? '5分钟版 ¥0 含赠' : '¥299 / 套';
+
+    // Update sticky quote bar
+    const totalStr = isCustomDur ? `¥${total.toLocaleString()} + 自定义片长` : `¥${total.toLocaleString()}`;
+    document.getElementById('qbTotal').textContent = totalStr;
+    document.getElementById('qbDetail').textContent = items.length === 0
+      ? '请勾选上方想要定制的项目'
+      : (saved > 0 ? `已选${items.length}项 · 含优惠/赠品立省 ¥${saved.toLocaleString()}` : `已选${items.length}项 · 明码标价`);
+
+    return { items, total, saved, isCustomDur };
+  }
 
   function toggleProd(el) {
     const key = el.dataset.prod;
     el.classList.toggle('active');
     if (el.classList.contains('active')) {
       state.products.add(key);
+      if (key === 'songmv') {
+        state.products.delete('songonly');
+        document.querySelector('[data-prod="songonly"]').classList.remove('active');
+      } else if (key === 'songonly') {
+        state.products.delete('songmv');
+        document.querySelector('[data-prod="songmv"]').classList.remove('active');
+      }
     } else {
       state.products.delete(key);
     }
@@ -780,7 +1088,6 @@
     document.getElementById('sec-speech').classList.toggle('hidden', !state.products.has('speech'));
   }
 
-  // Radio cards
   document.querySelectorAll('.choices[data-radio]').forEach(group => {
     const key = group.dataset.radio;
     group.querySelectorAll('.choice-card').forEach(card => {
@@ -789,6 +1096,8 @@
         card.classList.add('active');
         state[key] = card.dataset.val;
         if (key === 'duration') {
+          state.durationTier = card.dataset.tier;
+          state.durationPrice = Number(card.dataset.price || 0);
           document.getElementById('customDuration').classList.toggle('hidden', state.duration !== '自定义');
         }
         if (key === 'storyStyle') {
@@ -799,7 +1108,6 @@
     });
   });
 
-  // Single-select pills
   document.querySelectorAll('.pills[data-single]').forEach(group => {
     const key = group.dataset.single;
     group.querySelectorAll('.pill').forEach(pill => {
@@ -812,7 +1120,6 @@
     });
   });
 
-  // Multi-select pills
   document.querySelectorAll('.pills[data-multi]').forEach(group => {
     const key = group.dataset.multi;
     group.querySelectorAll('.pill').forEach(pill => {
@@ -829,16 +1136,22 @@
   }
 
   function buildText() {
+    const quote = calcQuote();
     const groom = v('groom') || '（待填）';
     const bride = v('bride') || '（待填）';
     const dateCity = v('dateCity') || '（待定）';
-    const selectedList = Array.from(state.products).map(k => PROD_LABELS[k]);
+    const totalLine = quote.isCustomDur
+      ? `¥${quote.total.toLocaleString()} + 自定义片长待核`
+      : `¥${quote.total.toLocaleString()}${quote.saved > 0 ? `（含套餐/随单赠品已省 ¥${quote.saved.toLocaleString()}）` : ''}`;
 
     const lines = [
-      '【AI 婚礼影像全套定制 · 新人需求单】',
+      '【AI 婚礼影像定制 · 报价与需求单】',
       `👫 新人：${groom} & ${bride}`,
       `📅 婚期/城市：${dateCity}`,
-      `📦 定制项目：${selectedList.length ? selectedList.join('；') : '（未选）'}`,
+      ...(channelRef ? [`🏷 推荐渠道：${channelRef}`] : []),
+      `💰 预估总价：${totalLine}`,
+      '📋 所选项目与明细：',
+      ...(quote.items.length ? quote.items.map(x => `  · ${x}`) : ['  · （暂未勾选项目）']),
       ''
     ];
 
@@ -849,7 +1162,7 @@
       if (v('customVisual')) visualParts.push(`自填：${v('customVisual')}`);
       lines.push(
         '— 一、微电影规格 —',
-        `⏱ 时长用途：${durText}`,
+        `⏱ 时长规格：${durText}`,
         `🎬 故事风格：${styleText}`,
         `🎨 画面/画质偏好：${visualParts.length ? visualParts.join('、') : '默认韩系柔光'}`,
         v('refLink') ? `🔗 参考视频/模板：${v('refLink')}` : '',
@@ -896,7 +1209,7 @@
       `⚠️ 雷区禁忌：${v('taboo') || '无'}`
     );
 
-    return lines.join('\n');
+    return lines.filter((l, idx) => !(l === '' && lines[idx - 1] === '')).join('\n');
   }
 
   function renderPreview() {
@@ -921,7 +1234,7 @@
     document.getElementById('inviteTime').value = '2026年10月18日（周日）11:30 迎宾 / 12:08 仪式';
     document.getElementById('inviteAddr').value = '郑州建业艾美酒店 3楼 · 星空厅';
     document.getElementById('speechNote').value = '感谢双方父母一路托举；对阿哲说：以后吵完架也要记得给我煮面。';
-    document.getElementById('howMet').value = '2021年秋天下大雨，在公司楼下便利店躲雨，他多买了一把透明伞借给我，伞柄上还贴着微信号。';
+    document.getElementById('howMet').value = '2021年秋天下大雨，在公司楼下便利店躲雨，他多买了一把透明伞借给我。';
     document.getElementById('momentDetail').value = '刚搬新家时半夜拼书架装反了，还有发烧他半夜跑去买药守到天亮。';
     document.getElementById('prop').value = '那把贴过便利贴的透明雨伞';
     document.getElementById('endingLine').value = '2021年那场雨，谢谢你没急着走。今天开始，欢迎来到我们的余生。';
