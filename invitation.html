@@ -595,6 +595,9 @@
 <body>
 
 <div class="stage">
+  <!-- 背景喜庆歌曲（齐晨 - 咱们结婚吧） -->
+  <audio id="bgmAudio" src="assets/invite/bgm.mp3" loop preload="auto"></audio>
+
   <!-- 音乐控制钮 -->
   <button class="music-btn" id="musicBtn" title="背景轻音乐开关" aria-label="背景音乐">
     <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
@@ -807,63 +810,33 @@
     setTimeout(() => toastEl.classList.remove('show'), 2200);
   }
 
-  // 1. Web Audio 极简温柔钢琴和弦循环（零外链，永不失效）
-  let audioCtx = null;
-  let musicTimer = null;
-  let isPlaying = false;
+  // 1. 喜庆背景音乐（齐晨 - 咱们结婚吧）
+  const bgmAudio = document.getElementById('bgmAudio');
   const musicBtn = document.getElementById('musicBtn');
-
-  function playChordNote(freq, delay, dur) {
-    if (!audioCtx) return;
-    const now = audioCtx.currentTime + delay;
-    const osc = audioCtx.createOscillator();
-    const gain = audioCtx.createGain();
-    osc.type = 'sine';
-    osc.frequency.setValueAtTime(freq, now);
-    gain.gain.setValueAtTime(0.0001, now);
-    gain.gain.exponentialRampToValueAtTime(0.055, now + 0.08);
-    gain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
-    osc.connect(gain);
-    gain.connect(audioCtx.destination);
-    osc.start(now);
-    osc.stop(now + dur + 0.05);
-  }
-
-  const progression = [
-    [261.63, 329.63, 392.00, 493.88], // Cmaj7
-    [220.00, 261.63, 329.63, 392.00], // Am7
-    [174.61, 220.00, 261.63, 329.63], // Fmaj7
-    [196.00, 246.94, 293.66, 392.00]  // G6
-  ];
-  let stepIdx = 0;
+  let isPlaying = false;
 
   function startMusic() {
-    if (isPlaying) return;
-    const AC = window.AudioContext || window.webkitAudioContext;
-    if (!AC) return;
-    if (!audioCtx) audioCtx = new AC();
-    if (audioCtx.state === 'suspended') audioCtx.resume();
-    isPlaying = true;
-    musicBtn.classList.add('playing');
-    const tick = () => {
-      if (!isPlaying) return;
-      const chord = progression[stepIdx % progression.length];
-      chord.forEach((f, idx) => playChordNote(f, idx * 0.35, 2.2));
-      stepIdx++;
-    };
-    tick();
-    musicTimer = setInterval(tick, 2400);
+    if (!bgmAudio) return;
+    bgmAudio.volume = 0.72;
+    bgmAudio.play().then(() => {
+      isPlaying = true;
+      musicBtn.classList.add('playing');
+    }).catch(() => {
+      isPlaying = false;
+      musicBtn.classList.remove('playing');
+    });
   }
 
   function stopMusic() {
+    if (!bgmAudio) return;
+    bgmAudio.pause();
     isPlaying = false;
     musicBtn.classList.remove('playing');
-    clearInterval(musicTimer);
   }
 
   musicBtn.addEventListener('click', () => {
     if (isPlaying) { stopMusic(); showToast('已暂停背景音乐'); }
-    else { startMusic(); showToast('已开启轻柔配乐'); }
+    else { startMusic(); showToast('已开启《咱们结婚吧》'); }
   });
 
   // 2. 拆封信封
