@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>WORLD 10-18 · 陆予安 &amp; 苏晚晴结婚大冒险</title>
+<meta property="og:title" content="WORLD 10-18 · 我们结婚啦！一起来顶金币" />
+<meta property="og:description" content="超级玛丽复古像素风婚礼请柬：顶开问号砖块，看我们从童年到结婚的超大高清回忆！" />
+<meta property="og:image" content="https://rosencransbondanza69-web.github.io/wedding-brief/assets/invite/cover.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@700;900&family=Press+Start+2P&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sky-top: #5cc8ff;
+    --sky-bot: #d6f4ff;
+    --brick: #e86a33;
+    --brick-dark: #a63f16;
+    --gold: #ffd13b;
+    --gold-dark: #d98200;
+    --red: #ff3b5c;
+    --mint: #2ec4b6;
+    --ink: #231f20;
+    --px: "Press Start 2P", monospace;
+    --hand: "Ma Shan Zheng", "STKaiti", cursive;
+    --serif: "Noto Serif SC", "Songti SC", serif;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: linear-gradient(135deg, #ffd166 0%, #ff8fa3 50%, #72efdd 100%);
+    font-family: var(--sans);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 16:9 横屏街机框 */
+  .arcade-shell {
+    position: relative;
+    width: min(96vw, calc(90dvh * 16 / 9), 1060px);
+    aspect-ratio: 16 / 9;
+    border-radius: 22px;
+    border: 5px solid #2b2338;
+    box-shadow:
+      0 26px 70px rgba(43, 35, 56, 0.36),
+      0 0 0 4px #ffd13b;
+    overflow: hidden;
+    background: linear-gradient(180deg, var(--sky-top) 0%, #9ce0ff 55%, var(--sky-bot) 100%);
+  }
+
+  /* 像素云朵与太阳 */
+  .px-sun {
+    position: absolute;
+    top: 10%;
+    right: 7%;
+    width: 66px;
+    height: 66px;
+    background: #ffe047;
+    border: 4px solid #fffdf5;
+    box-shadow: 0 0 0 4px #ffb703;
+    border-radius: 12px;
+    z-index: 2;
+    animation: sunBob 3s ease-in-out infinite;
+  }
+  @keyframes sunBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+
+  .px-cloud {
+    position: absolute;
+    background: #fffdf8;
+    border: 3px solid #2b2338;
+    border-radius: 999px;
+    z-index: 2;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.12);
+  }
+  .pc1 { top: 15%; left: 8%; width: 92px; height: 28px; }
+  .pc2 { top: 19%; left: 52%; width: 78px; height: 24px; }
+
+  /* 顶部复古街机 HUD */
+  .arcade-hud {
+    position: absolute;
+    top: 10px;
+    left: 16px;
+    right: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 50;
+    pointer-events: none;
+  }
+  .hud-stats {
+    display: flex;
+    gap: 14px;
+    background: rgba(35, 31, 32, 0.82);
+    border: 2.5px solid #ffd13b;
+    border-radius: 12px;
+    padding: 6px 14px;
+    color: #fff;
+    font-family: var(--px);
+    font-size: 10px;
+    line-height: 1.4;
+    pointer-events: auto;
+  }
+  .hud-stats span strong { color: #ffd13b; }
+  .hud-ctrl {
+    display: flex;
+    gap: 8px;
+    pointer-events: auto;
+  }
+  .btn-px {
+    border: 2.5px solid #231f20;
+    border-radius: 10px;
+    padding: 6px 12px;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 900;
+    cursor: pointer;
+    background: #ffd13b;
+    color: #231f20;
+    box-shadow: 0 3px 0 #231f20;
+  }
+  .btn-px:active { transform: translateY(2px); box-shadow: 0 1px 0 #231f20; }
+  .btn-px.red { background: #ff3b5c; color: #fff; }
+  .music-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    border: 2.5px solid #231f20;
+    background: #fffdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 3px 0 #231f20;
+  }
+  .music-btn.playing svg { animation: spinWheel 4s linear infinite; }
+  .music-btn svg { width: 16px; height: 16px; fill: #ff3b5c; }
+  @keyframes spinWheel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* 高空微信头像弹幕（置于弹出大照片后方层级，绝不压标题） */
+  .danmaku-layer {
+    position: absolute;
+    top: 52px;
+    left: 0;
+    right: 0;
+    height: 36px;
+    z-index: 8;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .dm-item {
+    position: absolute;
+    left: 100%;
+    top: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 12px 3px 4px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.94);
+    border: 2px solid #231f20;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #231f20;
+    white-space: nowrap;
+  }
+  .dm-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; }
+
+  /* ========== 横版像素卷轴世界 ========== */
+  .world-track {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 3800px;
+    height: 100%;
+    will-change: transform;
+    z-index: 10;
+  }
+
+  /* 经典红砖地面 */
+  .ground-floor {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 82px;
+    background:
+      repeating-linear-gradient(90deg, var(--brick) 0 44px, var(--brick-dark) 44px 48px),
+      var(--brick);
+    border-top: 8px solid #38b000;
+    box-shadow: inset 0 6px 0 #70e000;
+    z-index: 20;
+  }
+
+  /* 绿色水管装饰 */
+  .pipe {
+    position: absolute;
+    bottom: 82px;
+    width: 62px;
+    height: 68px;
+    background: linear-gradient(90deg, #70e000 0%, #38b000 65%, #007200 100%);
+    border: 3px solid #231f20;
+    border-bottom: none;
+    z-index: 18;
+  }
+  .pipe::before {
+    content: "";
+    position: absolute;
+    top: -18px;
+    left: -7px;
+    width: 70px;
+    height: 20px;
+    background: linear-gradient(90deg, #70e000 0%, #38b000 65%, #007200 100%);
+    border: 3px solid #231f20;
+  }
+
+  /* ? 问号砖块 */
+  .q-block {
+    position: absolute;
+    bottom: 192px;
+    width: 54px;
+    height: 54px;
+    background: linear-gradient(180deg, #ffe047 0%, var(--gold) 100%);
+    border: 3.5px solid #231f20;
+    border-radius: 8px;
+    box-shadow: inset -4px -4px 0 var(--gold-dark), 0 6px 0 rgba(0,0,0,0.18);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--px);
+    font-size: 22px;
+    color: #231f20;
+    z-index: 22;
+    transition: transform 0.16s ease, background 0.2s ease;
+  }
+  .q-block.hit {
+    transform: translateY(-14px);
+    background: #c9a97e;
+    box-shadow: inset -3px -3px 0 #8f724d;
+    color: #5c4629;
+  }
+
+  /* ========== 顶破砖块后弹出的【超大高清照片展示牌】（保证人脸绝对清晰！） ========== */
+  .photo-reveal {
+    position: absolute;
+    bottom: 254px;
+    transform: translateX(-50%) scale(0);
+    transform-origin: bottom center;
+    opacity: 0;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.65s cubic-bezier(0.22, 1.4, 0.36, 1), opacity 0.3s ease;
+  }
+  .photo-reveal.show {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+  .reveal-banner {
+    background: #fffdf8;
+    border: 3px solid #231f20;
+    border-radius: 999px;
+    padding: 4px 16px;
+    font-family: var(--hand);
+    font-size: 20px;
+    color: #ff3b5c;
+    box-shadow: 0 4px 0 #231f20;
+    margin-bottom: 6px;
+    white-space: nowrap;
+  }
+  .reveal-media {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    background: rgba(255, 253, 248, 0.92);
+    border: 3.5px solid #231f20;
+    border-radius: 16px;
+    padding: 10px 14px;
+    box-shadow: 0 12px 24px rgba(0,0,0,0.22), 0 5px 0 #ffd13b;
+  }
+  .reveal-media img {
+    height: 195px;
+    width: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    animation: photoBounce 2.6s ease-in-out infinite;
+  }
+  .reveal-media img.photo-frame {
+    height: 185px;
+    border: 3px solid #fff;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.16);
+  }
+  @keyframes photoBounce {
+    0%, 100% { transform: rotate(-1.5deg); }
+    50% { transform: rotate(1.5deg) translateY(-3px); }
+  }
+
+  /* 终点旗杆与婚礼城堡 */
+  .goal-flagpole {
+    position: absolute;
+    bottom: 82px;
+    left: 3120px;
+    width: 12px;
+    height: 290px;
+    background: #fffdf8;
+    border: 3px solid #231f20;
+    z-index: 19;
+  }
+  .goal-ball {
+    position: absolute;
+    top: -16px;
+    left: -9px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: #ffd13b;
+    border: 3px solid #231f20;
+  }
+  .goal-flag {
+    position: absolute;
+    top: 14px;
+    left: 9px;
+    width: 78px;
+    height: 44px;
+    background: #ff3b5c;
+    border: 3px solid #231f20;
+    color: #fff;
+    font-family: var(--px);
+    font-size: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: top 0.8s ease;
+  }
+  .goal-flag.down { top: 210px; }
+
+  .goal-castle {
+    position: absolute;
+    bottom: 82px;
+    left: 3250px;
+    width: 220px;
+    height: 210px;
+    z-index: 19;
+  }
+
+  /* 主角：像素婚礼跑跳小人（戴头纱新娘+黑西装新郎双人小车/双人组） */
+  .hero-runner {
+    position: absolute;
+    bottom: 82px;
+    left: 120px;
+    width: 108px;
+    height: 86px;
+    z-index: 26;
+    will-change: transform;
+  }
+  .runner-bob {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    animation: runStep 0.28s steps(2) infinite;
+  }
+  .hero-runner.idle .runner-bob { animation: none; }
+  @keyframes runStep {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+
+  /* 经典金币弹出特效 */
+  .coin-pop {
+    position: absolute;
+    width: 26px;
+    height: 32px;
+    background: #ffd13b;
+    border: 3px solid #231f20;
+    border-radius: 50%;
+    z-index: 30;
+    animation: coinUp 0.65s ease-out forwards;
+  }
+  @keyframes coinUp {
+    0% { transform: translateY(0) scale(0.8); opacity: 1; }
+    60% { transform: translateY(-76px) scale(1.1); opacity: 1; }
+    100% { transform: translateY(-96px) scale(0.9); opacity: 0; }
+  }
+
+  /* 开屏街机封面 */
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: rgba(35, 31, 32, 0.84);
+    backdrop-filter: blur(4px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    transition: opacity 0.45s ease;
+  }
+  .cover-overlay.opened { opacity: 0; pointer-events: none; }
+  .cover-box {
+    background: #fffdf8;
+    border: 4px solid #ffd13b;
+    border-radius: 20px;
+    padding: 26px 40px;
+    box-shadow: 0 18px 50px rgba(0,0,0,0.45);
+    max-width: 520px;
+  }
+  .start-btn {
+    border: 3px solid #231f20;
+    background: #ff3b5c;
+    color: #fff;
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 900;
+    padding: 12px 28px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #231f20;
+  }
+
+  /* 终点 STAGE CLEAR 纪念卡 */
+  .finale-card {
+    position: absolute;
+    inset: 0;
+    z-index: 55;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(35, 31, 32, 0.45);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+  }
+  .finale-card.show { opacity: 1; pointer-events: auto; }
+  .finale-paper {
+    width: min(88%, 560px);
+    background: #fffdf8;
+    border: 4px solid #ffd13b;
+    border-radius: 22px;
+    padding: 24px 28px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0,0,0,0.38), 0 0 0 4px #231f20;
+  }
+  .finale-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 14px; }
+
+  .modal-mask { position: absolute; inset: 0; z-index: 70; background: rgba(35,31,32,0.55); display: none; align-items: center; justify-content: center; }
+  .modal-mask.show { display: flex; }
+  .modal-box { width: min(88%, 380px); background: #fffdf8; border: 3px solid #ffd13b; border-radius: 18px; padding: 20px; text-align: center; }
+  .modal-box input { width: 100%; padding: 9px 12px; border: 2px solid #231f20; border-radius: 10px; margin-bottom: 10px; font-size: 13px; outline: none; }
+</style>
+</head>
+<body>
+
+<div class="arcade-shell" id="arcadeShell">
+  <audio id="bgm" src="assets/invite/bgm-apartment.mp3" preload="auto" loop></audio>
+
+  <div class="px-sun"></div>
+  <div class="px-cloud pc1"></div>
+  <div class="px-cloud pc2"></div>
+
+  <div class="danmaku-layer" id="danmakuLayer"></div>
+
+  <!-- 顶部街机计分板 -->
+  <div class="arcade-hud">
+    <div class="hud-stats">
+      <span>WORLD <strong>10-18</strong></span>
+      <span>💍 <strong id="coinCount">0 / 4</strong></span>
+      <span>TIME <strong id="timeLeft">16</strong></span>
+    </div>
+    <div class="hud-ctrl">
+      <button class="btn-px red" id="btnReplay" type="button">↻ 重新闯关</button>
+      <button class="music-btn" id="musicBtn" title="背景音乐">
+        <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- 横向卷轴像素关卡 -->
+  <div class="world-track" id="worldTrack">
+    <div class="ground-floor"></div>
+
+    <!-- 装饰水管 -->
+    <div class="pipe" style="left: 360px;"></div>
+    <div class="pipe" style="left: 1120px; height: 84px;"></div>
+    <div class="pipe" style="left: 1880px;"></div>
+    <div class="pipe" style="left: 2660px; height: 88px;"></div>
+
+    <!-- 4 个 ? 问号砖块 + 对应弹出的超大清晰照片展示牌 -->
+    <!-- 砖块 1：童年照片 -->
+    <div class="q-block" data-idx="0" style="left: 560px;">?</div>
+    <div class="photo-reveal" data-rev="0" style="left: 587px;">
+      <div class="reveal-banner">① 小时候的我们 · 各自长大</div>
+      <div class="reveal-media">
+        <img src="assets/cutouts/kid-groom.png" alt="新郎童年" />
+        <img src="assets/cutouts/kid-bride.png" alt="新娘童年" />
+      </div>
+    </div>
+
+    <!-- 砖块 2：双方父母 -->
+    <div class="q-block" data-idx="1" style="left: 1320px;">?</div>
+    <div class="photo-reveal" data-rev="1" style="left: 1347px;">
+      <div class="reveal-banner">② 双方父母 · 联名诚邀</div>
+      <div class="reveal-media">
+        <img src="assets/cutouts/parents-groom.png" alt="男方父母" />
+        <img src="assets/cutouts/parents-bride.png" alt="女方父母" />
+      </div>
+    </div>
+
+    <!-- 砖块 3：柯基花童 + 初遇合照 -->
+    <div class="q-block" data-idx="2" style="left: 2080px;">?</div>
+    <div class="photo-reveal" data-rev="2" style="left: 2107px;">
+      <div class="reveal-banner">③ 柯基花童 &amp; 五年相恋故事</div>
+      <div class="reveal-media">
+        <img src="assets/cutouts/pet-corgi.png" alt="柯基" />
+        <img class="photo-frame" src="assets/invite/story_01.jpg" alt="相恋" />
+      </div>
+    </div>
+
+    <!-- 砖块 4：盛装婚纱大合影 -->
+    <div class="q-block" data-idx="3" style="left: 2820px;">?</div>
+    <div class="photo-reveal" data-rev="3" style="left: 2847px;">
+      <div class="reveal-banner">④ 盛装以待 · 10·18 结婚啦！</div>
+      <div class="reveal-media">
+        <img src="assets/cutouts/couple-01.png" alt="婚纱全身照" />
+        <img class="photo-frame" src="assets/stickers/照-03.jpg" alt="定妆照" />
+      </div>
+    </div>
+
+    <!-- 终点旗杆与婚礼城堡 -->
+    <div class="goal-flagpole">
+      <div class="goal-ball"></div>
+      <div class="goal-flag" id="goalFlag">10·18</div>
+    </div>
+    <svg class="goal-castle" viewBox="0 0 220 210">
+      <rect x="20" y="90" width="180" height="120" fill="#fff3c4" stroke="#231f20" stroke-width="4"/>
+      <rect x="55" y="40" width="110" height="60" fill="#ffd6e0" stroke="#231f20" stroke-width="4"/>
+      <polygon points="50,40 110,4 170,40" fill="#ff3b5c" stroke="#231f20" stroke-width="4"/>
+      <path d="M84,210 L84,142 A26,26 0 0,1 136,142 L136,210 Z" fill="#231f20"/>
+      <rect x="26" y="76" width="24" height="14" fill="#ff3b5c" stroke="#231f20" stroke-width="3"/>
+      <rect x="170" y="76" width="24" height="14" fill="#ff3b5c" stroke="#231f20" stroke-width="3"/>
+    </svg>
+
+    <!-- 主角：像素婚礼双人小人 -->
+    <div class="hero-runner" id="heroRunner">
+      <div class="runner-bob">
+        <svg viewBox="0 0 110 86" width="100%" height="100%">
+          <!-- 新娘小像素人（白裙+头纱） -->
+          <circle cx="32" cy="24" r="14" fill="#ffe0bd" stroke="#231f20" stroke-width="3"/>
+          <path d="M18,22 Q32,4 46,22" fill="#4a3728"/>
+          <path d="M20,38 L44,38 L52,72 L12,72 Z" fill="#fffdf8" stroke="#231f20" stroke-width="3"/>
+          <!-- 新郎小像素人（黑西装+红领结） -->
+          <circle cx="76" cy="22" r="15" fill="#ffe0bd" stroke="#231f20" stroke-width="3"/>
+          <path d="M60,18 Q76,2 92,18" fill="#231f20"/>
+          <rect x="62" y="38" width="28" height="34" rx="4" fill="#2b2338" stroke="#231f20" stroke-width="3"/>
+          <polygon points="71,41 81,41 76,48" fill="#ff3b5c"/>
+          <!-- 脚 -->
+          <rect x="20" y="72" width="12" height="10" rx="3" fill="#ff3b5c" stroke="#231f20" stroke-width="2.5"/>
+          <rect x="64" y="72" width="12" height="10" rx="3" fill="#231f20"/>
+          <rect x="80" y="72" width="12" height="10" rx="3" fill="#231f20"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- 开屏 -->
+  <div class="cover-overlay" id="coverOverlay">
+    <div class="cover-box">
+      <div style="font-family:var(--px);font-size:11px;color:#ff3b5c;margin-bottom:10px;">WORLD 10-18 · READY?</div>
+      <h1 style="font-family:var(--hand);font-size:38px;color:#231f20;margin:0 0 10px;">陆予安 &amp; 苏晚晴结婚大冒险</h1>
+      <p style="font-family:var(--serif);font-size:13.5px;color:#555;margin:0 0 20px;line-height:1.7;">
+        点击开始闯关，看像素新人一路顶开 4 个神秘问号砖块<br>
+        解锁童年、爸妈、柯基与婚纱的超大高清回忆！
+      </p>
+      <button class="start-btn" id="btnStart" type="button">🪙 INSERT COIN · 开始闯关</button>
+    </div>
+  </div>
+
+  <!-- 通关弹窗 -->
+  <div class="finale-card" id="finaleCard">
+    <div class="finale-paper">
+      <div style="font-family:var(--px);font-size:12px;color:#ff3b5c;">★ STAGE CLEAR ★</div>
+      <h2 style="font-family:var(--hand);font-size:40px;color:#158f82;margin:6px 0;">我们结婚啦！</h2>
+      <div style="font-family:var(--serif);font-size:15px;font-weight:700;margin-bottom:10px;">陆予安 &amp; 苏晚晴 · 2026.10.18</div>
+      <div style="background:#e6fbf5;border:2px solid #231f20;border-radius:12px;padding:10px 14px;font-family:var(--serif);font-size:13.5px;line-height:1.8;">
+        <strong>签到：</strong>10:38 &nbsp;|&nbsp; <strong>证婚：</strong>11:18 &nbsp;|&nbsp; <strong>开席：</strong>12:08<br>
+        <strong>地点：</strong>郑州栖云湖花园酒店 · 一楼晴岚厅
+      </div>
+      <div class="finale-actions">
+        <a class="btn-px" style="text-decoration:none;background:#2ec4b6;color:#fff;" href="https://uri.amap.com/search?keyword=%E9%83%91%E5%B7%9E%E9%BE%99%E6%B9%96" target="_blank" rel="noopener">📍 高德一键导航</a>
+        <button class="btn-px red" id="btnOpenRsvp" type="button">💌 填写赴约回执</button>
+        <button class="btn-px" id="btnWatchAgain" type="button">↻ 再玩一次</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="rsvpModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 12px;font-family:var(--hand);font-size:24px;color:#ff3b5c;">通关留席登记</h3>
+      <input id="rName" placeholder="您的姓名 / 微信昵称" />
+      <input id="rCount" type="number" min="1" max="8" value="1" placeholder="出席人数" />
+      <input id="rNote" placeholder="送一句通关祝福" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="btn-px red" id="rSubmit" type="button">确认赴约</button>
+        <button class="btn-px" id="rClose" type="button">关闭</button>
+      </div>
+      <div id="rMsg" style="margin-top:10px;font-size:12.5px;color:#ff3b5c;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // 8-bit 经典电子音效
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let actx = null;
+  function tone(freq, dur = 0.1, type = 'square', vol = 0.08, slideTo = null) {
+    if (!actx && AudioCtx) actx = new AudioCtx();
+    if (!actx) return;
+    if (actx.state === 'suspended') actx.resume();
+    const o = actx.createOscillator();
+    const g = actx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, actx.currentTime);
+    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, actx.currentTime + dur);
+    g.gain.setValueAtTime(vol, actx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    o.connect(g); g.connect(actx.destination);
+    o.start(); o.stop(actx.currentTime + dur);
+  }
+  const SFX = {
+    jump() { tone(330, 0.14, 'square', 0.07, 680); },
+    coin() {
+      tone(987.77, 0.08, 'square', 0.09);
+      setTimeout(() => tone(1318.5, 0.25, 'square', 0.09), 75);
+    },
+    clear() {
+      [523, 659, 784, 1046, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.16, 'square', 0.08), i * 110));
+    }
+  };
+
+  // 背景音乐
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false;
+  function playMusic() {
+    if (playing) return;
+    bgm.volume = 0.65;
+    bgm.play().then(() => { playing = true; musicBtn.classList.add('playing'); }).catch(() => {});
+  }
+  musicBtn.addEventListener('click', () => {
+    if (playing) { bgm.pause(); playing = false; musicBtn.classList.remove('playing'); }
+    else { playMusic(); }
+  });
+
+  // 弹幕
+  const dmLayer = document.getElementById('danmakuLayer');
+  const dmList = [
+    { name: '阿杰', avatar: 'assets/cutouts/head-groom.png', text: '这波马里奥婚礼太秀了哈哈！🍄' },
+    { name: '七七', avatar: 'assets/cutouts/pet-corgi.png', text: '顶砖块蹦出大柯基我直接笑喷 🐶' },
+    { name: '表姐', avatar: 'assets/stickers/照-03.jpg', text: '每张照片都超清楚，10月18见！' }
+  ];
+  let dmIdx = 0;
+  function spawnDm(item) {
+    const el = document.createElement('div');
+    el.className = 'dm-item';
+    el.innerHTML = `<img class="dm-avatar" src="${item.avatar}" alt="" /><span>${item.name}: ${item.text}</span>`;
+    dmLayer.appendChild(el);
+    const w = document.getElementById('arcadeShell').clientWidth || 960;
+    const anim = el.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${w + 260}px)` }], { duration: 7600, easing: 'linear' });
+    anim.onfinish = () => el.remove();
+  }
+
+  // 主闯关运动引擎
+  const worldTrack = document.getElementById('worldTrack');
+  const hero = document.getElementById('heroRunner');
+  const qBlocks = [...document.querySelectorAll('.q-block')];
+  const reveals = [...document.querySelectorAll('.photo-reveal')];
+  const coinCount = document.getElementById('coinCount');
+  const timeLeft = document.getElementById('timeLeft');
+  const goalFlag = document.getElementById('goalFlag');
+  const finaleCard = document.getElementById('finaleCard');
+
+  const blockXs = [560, 1320, 2080, 2820];
+  const DURATION_MS = 16000;
+  const START_X = 120;
+  const END_X = 3110;
+  let running = false;
+  let startTs = null;
+  let rafId = null;
+  let hitSet = new Set();
+
+  function popCoinAt(x) {
+    const c = document.createElement('div');
+    c.className = 'coin-pop';
+    c.style.left = (x + 14) + 'px';
+    c.style.bottom = '270px';
+    worldTrack.appendChild(c);
+    setTimeout(() => c.remove(), 700);
+  }
+
+  function step(ts) {
+    if (!running) return;
+    if (!startTs) startTs = ts;
+    const p = Math.min(1, (ts - startTs) / DURATION_MS);
+    const x = START_X + (END_X - START_X) * p;
+
+    // 接近每个 ? 砖块时自动起跳抛物线
+    let jumpY = 0;
+    blockXs.forEach((bx, idx) => {
+      const dist = x - (bx - 28);
+      if (Math.abs(dist) < 75) {
+        const norm = 1 - Math.abs(dist) / 75;
+        jumpY = Math.max(jumpY, Math.sin(norm * Math.PI * 0.5) * 94);
+        if (Math.abs(dist) < 20 && !hitSet.has(idx)) {
+          hitSet.add(idx);
+          SFX.jump();
+          setTimeout(() => {
+            SFX.coin();
+            qBlocks[idx].classList.add('hit');
+            reveals[idx].classList.add('show');
+            popCoinAt(bx);
+            coinCount.textContent = `${hitSet.size} / 4`;
+          }, 90);
+        }
+      }
+    });
+
+    const viewW = document.getElementById('arcadeShell').clientWidth || 960;
+    const camX = Math.max(0, Math.min(3800 - viewW, x - viewW * 0.30));
+    worldTrack.style.transform = `translateX(${-camX}px)`;
+    hero.style.transform = `translate(${x - START_X}px, ${-jumpY}px)`;
+    timeLeft.textContent = String(Math.max(0, Math.ceil((1 - p) * 16)));
+
+    if (p < 1) {
+      rafId = requestAnimationFrame(step);
+    } else {
+      running = false;
+      hero.classList.add('idle');
+      goalFlag.classList.add('down');
+      SFX.clear();
+      setTimeout(() => finaleCard.classList.add('show'), 900);
+    }
+  }
+
+  function startRun() {
+    running = true;
+    startTs = null;
+    hitSet.clear();
+    hero.classList.remove('idle');
+    qBlocks.forEach(b => b.classList.remove('hit'));
+    reveals.forEach(r => r.classList.remove('show'));
+    goalFlag.classList.remove('down');
+    finaleCard.classList.remove('show');
+    coinCount.textContent = '0 / 4';
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(step);
+  }
+
+  document.getElementById('btnStart').addEventListener('click', () => {
+    document.getElementById('coverOverlay').classList.add('opened');
+    playMusic();
+    spawnDm(dmList[dmIdx++ % dmList.length]);
+    setInterval(() => spawnDm(dmList[dmIdx++ % dmList.length]), 2400);
+    setTimeout(startRun, 300);
+  });
+  document.getElementById('btnReplay').addEventListener('click', startRun);
+  document.getElementById('btnWatchAgain').addEventListener('click', startRun);
+
+  // 回执
+  const rsvpModal = document.getElementById('rsvpModal');
+  document.getElementById('btnOpenRsvp').addEventListener('click', () => rsvpModal.classList.add('show'));
+  document.getElementById('rClose').addEventListener('click', () => rsvpModal.classList.remove('show'));
+  document.getElementById('rSubmit').addEventListener('click', () => {
+    const n = document.getElementById('rName').value.trim();
+    const c = document.getElementById('rCount').value || 1;
+    const note = document.getElementById('rNote').value.trim();
+    if (!n) { document.getElementById('rMsg').textContent = '请先填写您的姓名~'; return; }
+    document.getElementById('rMsg').textContent = `通关成功！已为【${n}】（${c}位）在晴岚厅预留席位！`;
+    if (note) spawnDm({ name: n, avatar: 'assets/stickers/照-01.jpg', text: note });
+  });
+})();
+</script>
+</body>
+</html>
