@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>AI 婚礼影像 · 渠道销售合作与接单手册</title>
+<style>
+  :root {
+    --bg: #f7f3ec;
+    --card: #fffdf9;
+    --sage: #6d7f6a;
+    --sage-soft: #eef2ec;
+    --rose: #c79c92;
+    --rose-soft: #f9efec;
+    --gold: #b48a5a;
+    --gold-soft: #f8f1e6;
+    --ink: #2f332e;
+    --muted: #7b7f78;
+    --line: #e4ddd1;
+    --radius: 16px;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    padding: 18px 12px 48px;
+    background: #ece6dc;
+    color: var(--ink);
+    font-family: "PingFang SC", "Microsoft YaHei", "Hiragino Sans GB", sans-serif;
+    line-height: 1.65;
+  }
+  .shell {
+    max-width: 480px;
+    margin: 0 auto;
+    background: var(--bg);
+    border-radius: 26px;
+    padding: 22px 16px 28px;
+    box-shadow: 0 18px 48px rgba(47, 51, 46, 0.12);
+    border: 1px solid rgba(255,255,255,0.75);
+  }
+  .hero {
+    text-align: center;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed var(--line);
+    margin-bottom: 15px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: #9e6255;
+    background: var(--rose-soft);
+    padding: 4px 12px;
+    border-radius: 999px;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  h1 {
+    margin: 0 0 6px;
+    font-size: 20px;
+    font-family: "Songti SC", "SimSun", serif;
+    font-weight: 600;
+  }
+  .sub { margin: 0; font-size: 12.5px; color: var(--muted); }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 15px 14px;
+    margin-bottom: 13px;
+  }
+  .sec-title {
+    font-size: 15px;
+    font-weight: 600;
+    margin: 0 0 11px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: "Songti SC", "SimSun", serif;
+  }
+  .num {
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: #fff;
+    font-size: 11px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
+    flex-shrink: 0;
+  }
+  .num.rose { background: var(--rose); }
+  .num.gold { background: var(--gold); }
+
+  /* Table */
+  table.ptable {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+  table.ptable th, table.ptable td {
+    padding: 8px 6px;
+    border-bottom: 1px solid #ede6da;
+    text-align: left;
+    vertical-align: top;
+  }
+  table.ptable th {
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11.5px;
+    background: #faf6ef;
+  }
+  table.ptable tr:last-child td { border-bottom: none; }
+  .money { font-weight: 700; color: var(--ink); white-space: nowrap; }
+  .comm { font-weight: 700; color: #a15a4c; white-space: nowrap; }
+  .note-box {
+    margin-top: 10px;
+    padding: 9px 11px;
+    border-radius: 10px;
+    background: var(--gold-soft);
+    color: #7c562e;
+    font-size: 12px;
+  }
+
+  /* Steps */
+  .step-list { display: flex; flex-direction: column; gap: 10px; }
+  .step-item {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    background: #fcfaf6;
+    border: 1px solid #ebe4d8;
+    border-radius: 12px;
+    padding: 10px 11px;
+  }
+  .step-tag {
+    flex-shrink: 0;
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--sage);
+    border-radius: 8px;
+    padding: 2px 7px;
+    margin-top: 2px;
+  }
+  .step-tag.rose { background: var(--rose); }
+  .step-title { font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .step-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+  /* Link Generator */
+  .gen-box {
+    background: #f5efe5;
+    border: 1px solid #dfd3c0;
+    border-radius: 12px;
+    padding: 12px;
+  }
+  input[type="text"] {
+    width: 100%;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 13px;
+    color: var(--ink);
+    outline: none;
+    margin-bottom: 8px;
+  }
+  .link-out {
+    background: #fff;
+    border: 1px dashed #c7baa6;
+    border-radius: 9px;
+    padding: 8px 10px;
+    font-size: 12px;
+    word-break: break-all;
+    color: var(--sage);
+    margin-bottom: 9px;
+  }
+  .btn-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .btn {
+    border: none;
+    border-radius: 11px;
+    padding: 10px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+  }
+  .btn-sage { background: var(--sage); color: #fff; }
+  .btn-rose { background: var(--rose); color: #fff; }
+  .btn-outline { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%) translateY(20px);
+    background: rgba(47, 51, 46, 0.94);
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    opacity: 0;
+    pointer-events: none;
+    transition: all 0.25s;
+    z-index: 99;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="hero">
+    <div class="badge">渠道销售专属手册 · 内部资料勿直接发客户</div>
+    <h1>AI 婚礼影像 · 销售佣金与接单指南</h1>
+    <p class="sub">销售只管推客收图、制作端全包交付，单笔高佣 · 当天可出样</p>
+  </div>
+
+  <!-- 1. 售价与佣金表 -->
+  <div class="section">
+    <div class="sec-title"><span class="num gold">¥</span>一、对外报价与销售佣金表（方案 B）</div>
+    <table class="ptable">
+      <thead>
+        <tr>
+          <th>定制产品</th>
+          <th>对外售价</th>
+          <th>销售佣金</th>
+          <th>随单含赠（促单卖点）</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1 分钟微电影</strong><br><span style="color:var(--muted);font-size:11px;">60秒标准版</span></td>
+          <td class="money">¥2,400</td>
+          <td class="comm">¥480～600<br><span style="font-weight:400;font-size:10.5px;">(20%～25%)</span></td>
+          <td>赠电子请柬(¥199) + 仪式誓言(¥99)</td>
+        </tr>
+        <tr>
+          <td><strong>3 分钟微电影</strong><br><span style="color:var(--muted);font-size:11px;">180秒精华版</span></td>
+          <td class="money">¥5,880</td>
+          <td class="comm">¥1,176～1,470<br><span style="font-weight:400;font-size:10.5px;">(20%～25%)</span></td>
+          <td>赠AI专属歌曲 + 电子请柬 + 仪式誓言</td>
+        </tr>
+        <tr>
+          <td><strong>5 分钟微电影</strong><br><span style="color:var(--muted);font-size:11px;">300秒全案版</span></td>
+          <td class="money">¥8,880</td>
+          <td class="comm">¥1,776～2,220<br><span style="font-weight:400;font-size:10.5px;">(20%～25%)</span></td>
+          <td>赠歌曲+MV + 请柬 + 誓言 + 定妆照1套</td>
+        </tr>
+        <tr>
+          <td><strong>歌曲+MV加购</strong><br><span style="color:var(--muted);font-size:11px;">随微电影加购</span></td>
+          <td class="money">¥399<br><span style="color:var(--muted);font-size:10.5px;">单买¥699</span></td>
+          <td class="comm">¥80～100<br><span style="font-weight:400;font-size:10.5px;">单买¥140～175</span></td>
+          <td>把新人名字/地名写进原创歌并剪MV</td>
+        </tr>
+        <tr>
+          <td><strong>单买引流小件</strong><br><span style="color:var(--muted);font-size:11px;">请柬/誓言/纯歌</span></td>
+          <td class="money">¥199 / 99 / 299</td>
+          <td class="comm">¥30～50/单<br><span style="font-weight:400;font-size:10.5px;">引流转化主单</span></td>
+          <td>建议用请柬/歌曲先破冰，再顺势升级微电影</td>
+        </tr>
+        <tr>
+          <td><strong>跨时空定妆照</strong><br><span style="color:var(--muted);font-size:11px;">6张精修/套</span></td>
+          <td class="money">¥299 / 套</td>
+          <td class="comm">¥60～75</td>
+          <td>汉服/民国/韩系，可做迎宾大海报</td>
+        </tr>
+      </tbody>
+    </table>
+    <div class="note-box">
+      💡 <strong>结算口径</strong>：主推微电影按 <strong>20%（普通分销）～25%（稳定渠道）</strong> 返佣，成片交付结清尾款后即刻结算。单买小件利润薄、人工重，仅作引流钩子给固定拉新奖，重点冲微电影大单。
+    </div>
+  </div>
+
+  <!-- 2. 销售需要干什么 -->
+  <div class="section">
+    <div class="sec-title"><span class="num">卖</span>二、销售只需要干这 3 件事</div>
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-tag">第 1 步</span>
+        <div>
+          <div class="step-title">发样片画册 + 发你的专属采集卡链接</div>
+          <div class="step-desc">把《12站高定旅拍画册》和下方生成的<strong>你专属的采集卡链接</strong>发给新人（客户只看得到公开报价，看不到佣金）。</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-tag">第 2 步</span>
+        <div>
+          <div class="step-title">收齐「需求单文本 + 新人原图」转给我们</div>
+          <div class="step-desc">催新人花 3 分钟点完采集卡、点「复制发微信」发给你，顺便让新人微信发来<strong>正脸清晰照 + 恋爱合影</strong>（若新人想用自己声音，让他在微信按住发一段语音）。</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-tag">第 3 步</span>
+        <div>
+          <div class="step-title">转交初稿确认、收尾款结佣</div>
+          <div class="step-desc">剧本策划、AI 出图生视频、剪辑配乐、改稿、做电子请柬和誓言稿<strong>全部由制作端包办</strong>，你不用懂任何软件，转交确认即可结佣。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. 新人需要干什么 -->
+  <div class="section">
+    <div class="sec-title"><span class="num rose">客</span>三、新人都需要干什么？（直接发给新人看的话术）</div>
+    <div class="step-list">
+      <div class="step-item">
+        <span class="step-tag rose">新人 1</span>
+        <div>
+          <div class="step-title">花 3 分钟填采集卡（不用想大纲）</div>
+          <div class="step-desc">勾选想要的时长和风格，像填填空题一样写一两句“怎么认识的、最难忘的一件小事”，最后点一键复制发回微信就行。</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-tag rose">新人 2</span>
+        <div>
+          <div class="step-title">发男女正脸照各 2～3 张 + 合影（可选）</div>
+          <div class="step-desc"><strong>照片要求</strong>：光线明亮、正面看镜头、五官清晰（别戴墨镜、别用重度网红美颜滤镜、尽量选原图），用来锁定全片男女主同一张脸。</div>
+        </div>
+      </div>
+      <div class="step-item">
+        <span class="step-tag rose">新人 3</span>
+        <div>
+          <div class="step-title">看初稿提修改 → 收全套成片与赠品</div>
+          <div class="step-desc">全程不用出门吹风晒太阳、不用请假去影楼。初稿看一遍提出细节微调，确认后拿 1080P 大屏成片 + 免费送的电子请柬和誓言稿。</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. 专属链接生成器 & 发客户工具 -->
+  <div class="section">
+    <div class="sec-title"><span class="num">链</span>四、生成你的销售专属采集卡链接</div>
+    <div class="gen-box">
+      <input type="text" id="salesName" placeholder="输入你的名字或渠道代号（例：张姐 / 喜庆婚庆）" oninput="updateLink()" />
+      <div class="link-out" id="linkOut">https://rosencransbondanza69-web.github.io/wedding-brief/</div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-sage" onclick="copySalesLink()">复制专属采集卡链接</button>
+        <button type="button" class="btn btn-rose" onclick="copyPitch()">复制给新人的话术</button>
+      </div>
+    </div>
+    <div style="margin-top:10px; display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+      <a class="btn btn-outline" href="https://rosencransbondanza69-web.github.io/wedding-brief/" target="_blank">预览对外采集卡</a>
+      <a class="btn btn-outline" href="https://rosencransbondanza69-web.github.io/wedding-brief/lookbook.pdf" target="_blank">打开12站样片画册</a>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">已复制</div>
+
+<script>
+  const BASE = 'https://rosencransbondanza69-web.github.io/wedding-brief/';
+
+  function getLink() {
+    const name = (document.getElementById('salesName').value || '').trim();
+    return name ? `${BASE}?from=${encodeURIComponent(name)}` : BASE;
+  }
+
+  function updateLink() {
+    document.getElementById('linkOut').textContent = getLink();
+  }
+
+  function copyText(txt, msg) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => showToast(msg)).catch(() => fallback(txt, msg));
+    } else {
+      fallback(txt, msg);
+    }
+  }
+
+  function fallback(txt, msg) {
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(msg);
+  }
+
+  function copySalesLink() {
+    copyText(getLink(), '已复制专属采集卡链接！');
+  }
+
+  function copyPitch() {
+    const link = getLink();
+    const pitch = `这是我们的 AI 婚礼影像高定样片画册和定制采集卡：\n1️⃣ 先看样片效果：${BASE}lookbook.pdf\n2️⃣ 点开填写你们的小故事和想选的时长（里面都是明码标价，选完一键复制发我就行）：${link}\n\n你们不用出门拍，只需要在微信发我男女各 2~3 张清晰的正面原图，其他写剧本、做片子、写誓言和电子请柬我们全包～`;
+    copyText(pitch, '已复制给新人的推荐话术！');
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2200);
+  }
+</script>
+</body>
+</html>
