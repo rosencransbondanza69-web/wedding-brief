@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>幸福日报 · 陆予安 &amp; 苏晚晴结婚特刊号外</title>
+<meta property="og:title" content="号外！陆予安 &amp; 苏晚晴今日官宣结婚啦" />
+<meta property="og:description" content="翻开这份会动的《幸福日报》，看花童柯基与双方父母的独家声明！" />
+<meta property="og:image" content="https://rosencransbondanza69-web.github.io/wedding-brief/assets/invite/cover.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --desk: #ffd9c2;
+    --news: #fff9eb;
+    --news-deep: #f7ebd2;
+    --red: #e63956;
+    --mint: #158f82;
+    --mint-bright: #2ec4b6;
+    --gold: #ffb703;
+    --ink: #2b2338;
+    --muted: #6e5f7a;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+    --hand: "Ma Shan Zheng", "STKaiti", "KaiTi", cursive;
+    --en-hand: "Caveat", Georgia, cursive;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 18% 20%, rgba(255, 224, 130, 0.70), transparent 50%),
+      radial-gradient(circle at 82% 80%, rgba(255, 143, 163, 0.55), transparent 55%),
+      linear-gradient(135deg, #ffe5d9 0%, #fff1c9 50%, #ffd6e0 100%);
+    font-family: var(--sans);
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 16:9 横屏立体舞台 */
+  .stage-shell {
+    position: relative;
+    width: min(96vw, calc(90dvh * 16 / 9), 1060px);
+    aspect-ratio: 16 / 9;
+    border-radius: 20px;
+    overflow: hidden;
+    perspective: 1400px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 微信头像热搜实时弹幕（高空走廊） */
+  .danmaku-layer {
+    position: absolute;
+    top: 8px;
+    left: 0;
+    right: 0;
+    height: 40px;
+    z-index: 45;
+    pointer-events: none;
+    overflow: visible;
+  }
+  .dm-item {
+    position: absolute;
+    left: 100%;
+    top: 2px;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px 4px 5px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.94);
+    border: 1.5px solid var(--dm-color, #ff8fa3);
+    box-shadow: 0 4px 12px rgba(43, 35, 56, 0.14);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  .dm-avatar { width: 20px; height: 20px; border-radius: 50%; object-fit: cover; border: 1px solid #fff; }
+  .dm-name { color: var(--muted); font-weight: 700; }
+
+  /* ========== 飞旋落地的《幸福日报》立体报刊 ========== */
+  .paper-sheet {
+    position: relative;
+    width: 94%;
+    height: 88%;
+    margin-top: 20px;
+    background:
+      radial-gradient(circle at 90% 10%, rgba(255, 224, 130, 0.28), transparent 40%),
+      linear-gradient(180deg, var(--news) 0%, #fff4dc 100%);
+    border: 3px solid var(--gold);
+    border-radius: 14px;
+    box-shadow:
+      0 26px 65px rgba(43, 35, 56, 0.28),
+      0 6px 0 #ffe08a,
+      0 12px 0 #ff9ebb;
+    padding: 12px 18px 14px;
+    display: flex;
+    flex-direction: column;
+    transform: scale(0.18) rotate(-420deg);
+    opacity: 0;
+    transition: transform 0.95s cubic-bezier(0.22, 1.22, 0.36, 1), opacity 0.4s ease;
+  }
+  .paper-sheet.landed {
+    transform: scale(1) rotate(0deg);
+    opacity: 1;
+  }
+
+  /* 报头栏 */
+  .masthead {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 3px double var(--red);
+    padding-bottom: 6px;
+    margin-bottom: 8px;
+  }
+  .mast-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .extra-badge {
+    background: var(--red);
+    color: #fffaf0;
+    font-family: var(--serif);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 3px 9px;
+    border-radius: 6px;
+    transform: rotate(-4deg);
+    box-shadow: 0 3px 8px rgba(230, 57, 86, 0.3);
+  }
+  .mast-meta {
+    font-family: var(--serif);
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .mast-title {
+    font-family: var(--hand);
+    font-size: clamp(26px, 3.2vw, 34px);
+    color: var(--red);
+    letter-spacing: 5px;
+    line-height: 1;
+  }
+  .mast-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .hud-btn {
+    border: none;
+    border-radius: 999px;
+    padding: 5px 12px;
+    font-family: var(--serif);
+    font-size: 11.5px;
+    font-weight: 700;
+    cursor: pointer;
+    background: linear-gradient(90deg, var(--red), #ff758f);
+    color: #fff;
+    box-shadow: 0 4px 10px rgba(230,57,86,0.25);
+  }
+  .hud-btn.mint {
+    background: linear-gradient(90deg, var(--mint), var(--mint-bright));
+    box-shadow: 0 4px 10px rgba(21,143,130,0.25);
+  }
+  .music-btn {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 1.5px solid var(--gold);
+    background: #fffdf8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .music-btn.playing svg { animation: spinWheel 4s linear infinite; }
+  .music-btn svg { width: 14px; height: 14px; fill: var(--red); }
+  @keyframes spinWheel { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* 头版通栏大标题 */
+  .headline-bar {
+    text-align: center;
+    background: linear-gradient(90deg, rgba(230,57,86,0.08), rgba(255,183,3,0.14), rgba(46,196,182,0.08));
+    border-radius: 10px;
+    padding: 5px 12px;
+    margin-bottom: 10px;
+    border: 1px dashed rgba(230,57,86,0.35);
+  }
+  .headline-main {
+    font-family: var(--serif);
+    font-size: clamp(17px, 2.1vw, 23px);
+    font-weight: 900;
+    color: var(--ink);
+    letter-spacing: 1.5px;
+    margin: 0;
+  }
+  .headline-main span { color: var(--red); }
+
+  /* 三栏报纸排版网格 */
+  .news-grid {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 1.05fr 1.35fr 1.05fr;
+    gap: 12px;
+    min-height: 0;
+  }
+
+  .news-col {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    min-height: 0;
+  }
+
+  /* 报纸豆腐块卡片（带点击高亮与放大互动） */
+  .news-box {
+    position: relative;
+    background: #fffdf8;
+    border: 1.5px solid #e7d8b9;
+    border-radius: 12px;
+    padding: 9px 11px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.22, 1.3, 0.36, 1);
+    box-shadow: 0 4px 12px rgba(43,35,56,0.06);
+  }
+  .news-box:hover, .news-box.spotlight {
+    border-color: var(--red);
+    transform: translateY(-3px) scale(1.02);
+    box-shadow: 0 12px 24px rgba(230, 57, 86, 0.18);
+    z-index: 10;
+  }
+  .news-box.hero-box {
+    flex: 1;
+    background: linear-gradient(180deg, #fffdf9 0%, #fff0f4 100%);
+    border: 2px solid var(--gold);
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .box-kicker {
+    display: inline-block;
+    font-family: var(--serif);
+    font-size: 11px;
+    font-weight: 700;
+    color: #fff;
+    background: var(--mint);
+    padding: 2px 9px;
+    border-radius: 999px;
+    margin-bottom: 5px;
+    align-self: flex-start;
+  }
+  .box-kicker.red { background: var(--red); }
+  .box-kicker.gold { background: #e09f1f; }
+
+  .box-title {
+    font-family: var(--hand);
+    font-size: 18px;
+    color: var(--ink);
+    line-height: 1.15;
+    margin: 0 0 4px;
+  }
+  .box-copy {
+    font-family: var(--serif);
+    font-size: 11px;
+    line-height: 1.55;
+    color: var(--muted);
+    margin: 0;
+  }
+
+  /* 报纸里会动的 Live 剪纸立绘 */
+  .live-stage {
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 8px;
+    min-height: 0;
+    padding-top: 4px;
+  }
+  .live-img {
+    max-height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 6px 10px rgba(43,35,56,0.18));
+    animation: paperBob 2.4s ease-in-out infinite;
+  }
+  .live-img:nth-child(2) { animation-delay: -1.1s; }
+  @keyframes paperBob {
+    0%, 100% { transform: rotate(-2.2deg) translateY(0); }
+    50% { transform: rotate(2.2deg) translateY(-3px); }
+  }
+
+  /* 中央头版“官宣大喜”印章（置于右下角留白处，绝不压上方标题文字） */
+  .official-stamp {
+    position: absolute;
+    bottom: 34px;
+    right: 14px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    border: 2.5px dashed var(--red);
+    color: var(--red);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--hand);
+    font-size: 15px;
+    line-height: 1.1;
+    transform: rotate(14deg) scale(2.2);
+    opacity: 0;
+    background: rgba(255, 253, 248, 0.90);
+    transition: all 0.5s cubic-bezier(0.22, 1.4, 0.36, 1);
+  }
+  .official-stamp.stamped {
+    transform: rotate(14deg) scale(1);
+    opacity: 1;
+  }
+
+  /* 底部号外通栏条（时间地点一键导航） */
+  .footer-strip {
+    margin-top: 8px;
+    background: linear-gradient(90deg, #e6fbf5, #fff3c4, #ffe5ec);
+    border: 1.5px solid var(--gold);
+    border-radius: 10px;
+    padding: 5px 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-family: var(--serif);
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  /* 开屏号外投递封面 */
+  .cover-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 60;
+    background: linear-gradient(135deg, #fff3c4 0%, #ffd6e0 55%, #d6f7ee 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px;
+    transition: opacity 0.5s ease;
+  }
+  .cover-overlay.opened { opacity: 0; pointer-events: none; }
+  .cover-frame {
+    border: 2.5px solid var(--gold);
+    border-radius: 22px;
+    padding: 26px 46px;
+    background: rgba(255, 253, 248, 0.94);
+    box-shadow: 0 20px 50px rgba(43,35,56,0.16);
+    max-width: 540px;
+  }
+  .wax-btn {
+    border: none;
+    background: linear-gradient(135deg, var(--red) 0%, #ff758f 100%);
+    color: #fffdf8;
+    font-family: var(--serif);
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 10px 24px rgba(230, 57, 86, 0.36);
+  }
+
+  /* 赴约回执弹窗 */
+  .modal-mask { position: absolute; inset: 0; z-index: 70; background: rgba(44,49,43,0.45); display: none; align-items: center; justify-content: center; }
+  .modal-mask.show { display: flex; }
+  .modal-box { width: min(88%, 380px); background: #fffdf8; border: 2px solid var(--gold); border-radius: 18px; padding: 20px; text-align: center; }
+  .modal-box input { width: 100%; padding: 9px 12px; border: 1px solid #dcd1be; border-radius: 10px; margin-bottom: 10px; font-size: 13px; outline: none; }
+</style>
+</head>
+<body>
+
+<div class="stage-shell" id="stageShell">
+  <audio id="bgm" src="assets/invite/bgm-apartment.mp3" preload="auto" loop></audio>
+
+  <div class="danmaku-layer" id="danmakuLayer"></div>
+
+  <!-- 主报纸号外 -->
+  <div class="paper-sheet" id="paperSheet">
+    <header class="masthead">
+      <div class="mast-left">
+        <span class="extra-badge">号外 · EXTRA</span>
+        <span class="mast-meta">2026.10.18 · 晴岚厅特刊</span>
+      </div>
+      <div class="mast-title">幸福日报</div>
+      <div class="mast-right">
+        <button class="hud-btn mint" id="btnTour" type="button">▶ 自动播报特刊</button>
+        <button class="hud-btn" id="btnRsvpTop" type="button">💌 赴约登记</button>
+        <button class="music-btn" id="musicBtn" title="背景音乐">
+          <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="headline-bar">
+      <h1 class="headline-main">惊爆！<span>陆予安 &amp; 苏晚晴</span> 历经五年长跑今日正式官宣成家！</h1>
+    </div>
+
+    <div class="news-grid">
+      <!-- 左栏：双方父母联合声明 + 童年旧照曝光 -->
+      <div class="news-col">
+        <article class="news-box" data-box="0" style="flex:1.15;">
+          <span class="box-kicker gold">双方父母 · 联合声明</span>
+          <h3 class="box-title">两家掌上明珠今日喜结连理</h3>
+          <p class="box-copy">特此致谢各位亲友多年关照，10月18日中午备好喜酒，恭候大驾！</p>
+          <div class="live-stage">
+            <img class="live-img" src="assets/cutouts/parents-groom.png" alt="男方父母" />
+            <img class="live-img" src="assets/cutouts/parents-bride.png" alt="女方父母" />
+          </div>
+        </article>
+
+        <article class="news-box" data-box="1" style="flex:1;">
+          <span class="box-kicker">绝密档案 · 童年曝光</span>
+          <h3 class="box-title">从小时候就注定的缘分</h3>
+          <div class="live-stage">
+            <img class="live-img" src="assets/cutouts/kid-groom.png" alt="新郎童年" />
+            <img class="live-img" src="assets/cutouts/kid-bride.png" alt="新娘童年" />
+          </div>
+        </article>
+      </div>
+
+      <!-- 中栏：头版大合照 + 官宣大喜印章 -->
+      <div class="news-col">
+        <article class="news-box hero-box" data-box="2">
+          <div class="official-stamp" id="officialStamp">官宣<br>大喜</div>
+          <div style="text-align:center;">
+            <span class="box-kicker red" style="align-self:center;">头版独家 · 盛装官宣</span>
+            <h2 class="box-title" style="font-size:18px;color:var(--red);white-space:nowrap;">从三把旧钥匙，到同一扇门</h2>
+          </div>
+          <div class="live-stage" style="padding:2px 0;">
+            <img class="live-img" src="assets/cutouts/couple-01.png" alt="新人全身照" />
+          </div>
+          <div style="font-family:var(--en-hand);font-size:17px;color:var(--mint);font-weight:700;">
+            Breaking News · Oct 18, 2026 · Zhengzhou
+          </div>
+        </article>
+      </div>
+
+      <!-- 右栏：柯基花童独家专访 + 相恋切片 -->
+      <div class="news-col">
+        <article class="news-box" data-box="3" style="flex:1.15;">
+          <span class="box-kicker red">特邀花童 · 柯基发言</span>
+          <h3 class="box-title">本汪宣布：喜糖管够！</h3>
+          <p class="box-copy" id="corgiQuote">“汪！我已正式就任首席花童，十月十八不来的，本汪亲自上门催席！”</p>
+          <div class="live-stage">
+            <img class="live-img" src="assets/cutouts/pet-corgi.png" alt="柯基" />
+          </div>
+        </article>
+
+        <article class="news-box" data-box="4" style="flex:1;">
+          <span class="box-kicker gold">独家花絮 · 甜蜜切片</span>
+          <h3 class="box-title">巷口递纸巾的那天起</h3>
+          <div class="live-stage" style="gap:10px;">
+            <img class="live-img" style="border-radius:8px;border:2px solid #fff;" src="assets/invite/story_01.jpg" alt="初遇" />
+            <img class="live-img" style="border-radius:8px;border:2px solid #fff;" src="assets/stickers/照-03.jpg" alt="定妆" />
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <footer class="footer-strip">
+      <span>📅 2026.10.18（10:38 签到 · 11:18 证婚 · 12:08 开席）</span>
+      <span>📍 郑州栖云湖花园酒店 · 一楼晴岚厅</span>
+      <a href="https://uri.amap.com/search?keyword=%E9%83%91%E5%B7%9E%E9%BE%99%E6%B9%96" target="_blank" rel="noopener" style="color:var(--red);text-decoration:none;">🗺️ 一键高德导航 →</a>
+    </footer>
+  </div>
+
+  <!-- 开屏投递封面 -->
+  <div class="cover-overlay" id="coverOverlay">
+    <div class="cover-frame">
+      <div style="font-family:var(--en-hand);font-size:21px;color:var(--red);font-weight:700;">Special Wedding Edition</div>
+      <h1 style="font-family:var(--hand);font-size:clamp(32px,4.5vw,44px);color:var(--mint);margin:6px 0 8px;font-weight:400;">一份《幸福日报》加急号外</h1>
+      <p style="font-family:var(--serif);font-size:13.5px;color:var(--muted);margin:0 0 20px;line-height:1.75;">
+        刚刚收到来自 2026 年 10 月 18 日的头版头条<br>
+        点击拆开报纸，看会动的新郎新娘、双方父母与花童柯基的独家发言！
+      </p>
+      <button class="wax-btn" id="btnStart" type="button">📰 接住头版号外 · 拆开看</button>
+    </div>
+  </div>
+
+  <div class="modal-mask" id="rsvpModal">
+    <div class="modal-box">
+      <h3 style="margin:0 0 12px;font-family:var(--hand);font-size:24px;color:var(--mint);">头版喜宴 · 留席登记</h3>
+      <input id="rName" placeholder="您的姓名 / 微信昵称" />
+      <input id="rCount" type="number" min="1" max="8" value="1" placeholder="出席人数" />
+      <input id="rNote" placeholder="送一句上头条的祝福" />
+      <div style="display:flex;gap:8px;justify-content:center;">
+        <button class="hud-btn" id="rSubmit" type="button">确认赴约</button>
+        <button class="hud-btn mint" id="rClose" type="button">关闭</button>
+      </div>
+      <div id="rMsg" style="margin-top:10px;font-size:12.5px;color:var(--red);"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  // Web Audio 新闻快讯与报纸甩开音效
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  let actx = null;
+  function playTone(freq, dur = 0.14, type = 'triangle', vol = 0.14, slideTo = null) {
+    if (!actx && AudioCtx) actx = new AudioCtx();
+    if (!actx) return;
+    if (actx.state === 'suspended') actx.resume();
+    const osc = actx.createOscillator();
+    const gain = actx.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, actx.currentTime);
+    if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, actx.currentTime + dur);
+    gain.gain.setValueAtTime(vol, actx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, actx.currentTime + dur);
+    osc.connect(gain); gain.connect(ctxDest(actx));
+    osc.start(); osc.stop(actx.currentTime + dur);
+  }
+  function ctxDest(c) { return c.destination; }
+  const SFX = {
+    newsFlash() {
+      [783.99, 987.77, 1174.66, 1567.98].forEach((f, i) => setTimeout(() => playTone(f, 0.14, 'triangle', 0.13), i * 70));
+    },
+    stamp() {
+      playTone(180, 0.12, 'square', 0.15, 75);
+      setTimeout(() => playTone(880, 0.18, 'sine', 0.14), 80);
+    },
+    pop(i) {
+      const notes = [523.25, 587.33, 659.25, 783.99, 880];
+      playTone(notes[i % 5], 0.15, 'triangle', 0.14, notes[i % 5] * 1.12);
+    }
+  };
+
+  // 背景音乐
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false;
+  function playMusic() {
+    if (playing) return;
+    bgm.volume = 0.68;
+    bgm.play().then(() => { playing = true; musicBtn.classList.add('playing'); }).catch(() => {});
+  }
+  musicBtn.addEventListener('click', () => {
+    if (playing) { bgm.pause(); playing = false; musicBtn.classList.remove('playing'); }
+    else { playMusic(); }
+  });
+
+  // 热搜微信头像弹幕
+  const danmakuLayer = document.getElementById('danmakuLayer');
+  const dmColors = ['#e63956', '#ffb703', '#2ec4b6', '#ff8fa3', '#8338ec'];
+  const dmPresets = [
+    { name: '阿杰', avatar: 'assets/cutouts/head-groom.png', text: '#陆予安苏晚晴官宣# 前排占座！🎉' },
+    { name: '七七', avatar: 'assets/cutouts/pet-corgi.png', text: '花童柯基的声明太好笑了 🐶' },
+    { name: '表姐', avatar: 'assets/stickers/照-03.jpg', text: '这头版头条排面拉满了 ✨' },
+    { name: '老王', avatar: 'assets/stickers/照-01.jpg', text: '10月18日晴岚厅坐等喜糖 🥢' }
+  ];
+  let dmIdx = 0;
+  function spawnDanmaku(item) {
+    const el = document.createElement('div');
+    el.className = 'dm-item';
+    el.style.setProperty('--dm-color', dmColors[dmIdx % dmColors.length]);
+    el.innerHTML = `<img class="dm-avatar" src="${item.avatar}" alt="" /><span class="dm-name">${item.name}:</span><span>${item.text}</span>`;
+    danmakuLayer.appendChild(el);
+    const w = document.getElementById('stageShell').clientWidth || 960;
+    const anim = el.animate([{ transform: 'translateX(0)' }, { transform: `translateX(-${w + 260}px)` }], { duration: 7600, easing: 'linear' });
+    anim.onfinish = () => el.remove();
+  }
+
+  // 自动播报巡检各个板块
+  const boxes = [...document.querySelectorAll('.news-box')];
+  const stamp = document.getElementById('officialStamp');
+  let tourTimers = [];
+
+  function runTour() {
+    tourTimers.forEach(t => clearTimeout(t));
+    tourTimers = [];
+    boxes.forEach(b => b.classList.remove('spotlight'));
+    stamp.classList.remove('stamped');
+
+    const order = [2, 0, 1, 3, 4];
+    order.forEach((boxIdx, step) => {
+      tourTimers.push(setTimeout(() => {
+        boxes.forEach(b => b.classList.remove('spotlight'));
+        const target = boxes.find(b => Number(b.dataset.box) === boxIdx);
+        if (target) {
+          target.classList.add('spotlight');
+          SFX.pop(step);
+        }
+        if (step === 0) {
+          setTimeout(() => { stamp.classList.add('stamped'); SFX.stamp(); }, 300);
+        }
+      }, 650 + step * 1500));
+    });
+    tourTimers.push(setTimeout(() => {
+      boxes.forEach(b => b.classList.remove('spotlight'));
+    }, 650 + order.length * 1500 + 800));
+  }
+
+  boxes.forEach(b => {
+    b.addEventListener('click', () => {
+      boxes.forEach(x => x.classList.remove('spotlight'));
+      b.classList.add('spotlight');
+      SFX.pop(Number(b.dataset.box || 0));
+    });
+  });
+
+  document.getElementById('btnStart').addEventListener('click', () => {
+    document.getElementById('coverOverlay').classList.add('opened');
+    SFX.newsFlash();
+    playMusic();
+    document.getElementById('paperSheet').classList.add('landed');
+    spawnDanmaku(dmPresets[dmIdx++ % dmPresets.length]);
+    setInterval(() => spawnDanmaku(dmPresets[dmIdx++ % dmPresets.length]), 2200);
+    setTimeout(runTour, 950);
+  });
+
+  document.getElementById('btnTour').addEventListener('click', runTour);
+
+  // 回执
+  const rsvpModal = document.getElementById('rsvpModal');
+  document.getElementById('btnRsvpTop').addEventListener('click', () => rsvpModal.classList.add('show'));
+  document.getElementById('rClose').addEventListener('click', () => rsvpModal.classList.remove('show'));
+  document.getElementById('rSubmit').addEventListener('click', () => {
+    const n = document.getElementById('rName').value.trim();
+    const c = document.getElementById('rCount').value || 1;
+    const note = document.getElementById('rNote').value.trim();
+    if (!n) { document.getElementById('rMsg').textContent = '请先填写您的姓名~'; return; }
+    document.getElementById('rMsg').textContent = `已上头版！为您【${n}】（${c}位）预留晴岚厅席位！`;
+    if (note) spawnDanmaku({ name: n, avatar: 'assets/stickers/照-01.jpg', text: note });
+  });
+})();
+</script>
+</body>
+</html>
