@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+<title>陆予安 &amp; 苏晚晴 · 2026.10.18 婚礼电影请柬</title>
+<!-- 微信 / 朋友圈分享卡片信息 -->
+<meta property="og:title" content="陆予安 &amp; 苏晚晴 · 我们结婚啦（2026.10.18）" />
+<meta property="og:description" content="世间所有温柔奔赴，终有回响。诚邀您出席我们的花园婚礼与微电影首映。" />
+<meta property="og:image" content="https://rosencransbondanza69-web.github.io/wedding-brief/assets/invite/cover.jpg" />
+<style>
+  :root {
+    --ink: #fffdf8;
+    --gold: #e6c68a;
+    --gold-dim: rgba(230, 198, 138, 0.55);
+    --rose: #e3afa5;
+    --sage: #8da389;
+    --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    background: #141210;
+    color: var(--ink);
+    font-family: var(--sans);
+    overflow: hidden;
+  }
+
+  /* 桌面端居中 9:16 手机电影舞台；手机端 100% 满屏 */
+  .cinema-viewport {
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    margin: 0 auto;
+    position: relative;
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+    scroll-behavior: smooth;
+    background: #1a1714;
+    box-shadow: 0 0 80px rgba(0, 0, 0, 0.75);
+  }
+  .cinema-viewport::-webkit-scrollbar { display: none; }
+
+  /* 实时花瓣 + 暖金光尘 Canvas（永远浮在最上层营造电影景深） */
+  #fxCanvas {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    pointer-events: none;
+    z-index: 30;
+  }
+
+  /* 悬浮音乐按钮（极简透明玻璃） */
+  .audio-orb {
+    position: fixed;
+    top: 18px;
+    right: max(18px, calc(50% - 202px));
+    z-index: 50;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 253, 248, 0.35);
+    background: rgba(24, 21, 18, 0.36);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+  }
+  .audio-orb.playing svg { animation: spin 6s linear infinite; }
+  .audio-orb svg { width: 17px; height: 17px; fill: var(--gold); }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* 右侧电影章节小圆点 */
+  .chapter-dots {
+    position: fixed;
+    right: max(14px, calc(50% - 206px));
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 45;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .c-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: rgba(255, 253, 248, 0.32);
+    transition: all 0.35s ease;
+  }
+  .c-dot.active {
+    height: 20px;
+    border-radius: 99px;
+    background: var(--gold);
+  }
+
+  /* ========== 开场幕布（3D 暖金光幕 + 火漆开启） ========== */
+  .curtain {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 100%;
+    max-width: 440px;
+    height: 100dvh;
+    z-index: 80;
+    background:
+      radial-gradient(circle at 50% 42%, rgba(180, 138, 90, 0.28) 0%, rgba(28, 23, 19, 0.96) 68%),
+      url('assets/invite/cover.jpg') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 32px;
+    transition: opacity 1.1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .curtain::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(22, 18, 15, 0.62);
+    backdrop-filter: blur(14px);
+  }
+  .curtain.lifted {
+    opacity: 0;
+    transform: scale(1.08);
+    pointer-events: none;
+  }
+  .curtain-inner { position: relative; z-index: 2; }
+  .curtain-en {
+    font-size: 10.5px;
+    letter-spacing: 4.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .curtain-names {
+    font-family: var(--serif);
+    font-size: 32px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    margin: 0 0 8px;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.45);
+  }
+  .curtain-date {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: rgba(255, 253, 248, 0.78);
+    margin: 0 0 38px;
+  }
+  .gold-seal {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 28%, #f5dfb0 0%, #c99d56 58%, #8f682c 100%);
+    box-shadow: 0 0 0 1px rgba(255,253,248,0.35), 0 0 36px rgba(230, 198, 138, 0.45);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #2b2113;
+    font-family: var(--serif);
+    cursor: pointer;
+    animation: breatheSeal 2.4s ease-in-out infinite;
+  }
+  .gold-seal strong { font-size: 18px; letter-spacing: 1px; }
+  .gold-seal span { font-size: 9px; letter-spacing: 2px; margin-top: 2px; }
+  @keyframes breatheSeal {
+    0%, 100% { transform: scale(1); box-shadow: 0 0 0 1px rgba(255,253,248,0.35), 0 0 28px rgba(230, 198, 138, 0.38); }
+    50% { transform: scale(1.06); box-shadow: 0 0 0 6px rgba(230, 198, 138, 0.14), 0 0 48px rgba(230, 198, 138, 0.68); }
+  }
+  .curtain-tip {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  /* ========== 全屏电影章节（100dvh 无边框满屏） ========== */
+  .scene {
+    position: relative;
+    width: 100%;
+    height: 100dvh;
+    scroll-snap-align: start;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  /* 电影动态底图（缓慢呼吸推近运镜） */
+  .scene-bg {
+    position: absolute;
+    inset: -4%;
+    width: 108%;
+    height: 108%;
+    object-fit: cover;
+    transform: scale(1.02);
+    transition: transform 8s cubic-bezier(0.22, 1, 0.36, 1);
+    filter: brightness(0.94) saturate(1.06);
+  }
+  .scene.in-view .scene-bg {
+    transform: scale(1.12);
+  }
+
+  /* 电影上下柔光遮幅（无生硬框线，文字自然融在画面里） */
+  .scene-vignette {
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(180deg, rgba(18, 15, 12, 0.45) 0%, rgba(18, 15, 12, 0) 28%, rgba(18, 15, 12, 0.08) 54%, rgba(18, 15, 12, 0.84) 100%);
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  /* 杂志破框大字背景层 */
+  .editorial-top {
+    position: absolute;
+    top: 28px;
+    left: 22px;
+    right: 22px;
+    z-index: 4;
+    pointer-events: none;
+  }
+  .mag-kicker {
+    font-size: 10.5px;
+    letter-spacing: 3.5px;
+    color: var(--gold);
+    text-transform: uppercase;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+  }
+  .mag-giant {
+    font-family: Georgia, var(--serif);
+    font-size: 42px;
+    line-height: 0.98;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: rgba(255, 253, 248, 0.88);
+    margin: 6px 0 0;
+    text-shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+  }
+  .mag-giant.outline {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255, 253, 248, 0.65);
+  }
+
+  /* 底部电影字幕与文案层 */
+  .scene-content {
+    position: relative;
+    z-index: 10;
+    padding: 0 24px 42px;
+    opacity: 0;
+    transform: translateY(22px);
+    transition: opacity 0.9s ease 0.15s, transform 0.9s ease 0.15s;
+  }
+  .scene.in-view .scene-content {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .scene-eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    border-bottom: 1px solid var(--gold-dim);
+    padding-bottom: 3px;
+    margin-bottom: 10px;
+  }
+  .scene-title {
+    font-family: var(--serif);
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    line-height: 1.3;
+    margin: 0 0 8px;
+    text-shadow: 0 4px 18px rgba(0,0,0,0.45);
+  }
+  .scene-title em {
+    font-style: italic;
+    color: var(--rose);
+    font-weight: 400;
+    margin: 0 6px;
+  }
+  .scene-sub {
+    font-family: var(--serif);
+    font-size: 14.5px;
+    line-height: 1.8;
+    color: rgba(255, 253, 248, 0.88);
+    margin: 0 0 18px;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.6);
+  }
+
+  /* 极简磨砂倒计时条 */
+  .glass-countdown {
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    background: rgba(255, 253, 248, 0.13);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 253, 248, 0.24);
+    font-size: 12px;
+    letter-spacing: 1px;
+  }
+  .glass-countdown strong {
+    font-family: var(--serif);
+    font-size: 16px;
+    color: var(--gold);
+    margin-right: 2px;
+  }
+
+  .swipe-up-cue {
+    margin-top: 16px;
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: rgba(255, 253, 248, 0.62);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    animation: floatCue 2s ease-in-out infinite;
+  }
+  @keyframes floatCue {
+    0%, 100% { transform: translateY(0); opacity: 0.6; }
+    50% { transform: translateY(-5px); opacity: 1; }
+  }
+
+  /* 第四幕：终章磨砂玻璃礼序与按钮（无丑白框） */
+  .finale-glass {
+    background: rgba(22, 19, 16, 0.52);
+    backdrop-filter: blur(18px);
+    border: 1px solid rgba(230, 198, 138, 0.28);
+    border-radius: 22px;
+    padding: 20px 18px;
+    margin-bottom: 16px;
+  }
+  .finale-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    padding: 8px 0;
+    border-bottom: 1px dashed rgba(255, 253, 248, 0.16);
+    font-size: 13.5px;
+  }
+  .finale-row:last-child { border-bottom: none; }
+  .finale-row strong {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 15px;
+    margin-right: 8px;
+  }
+  .finale-venue {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 253, 248, 0.16);
+    font-size: 12.5px;
+    color: rgba(255, 253, 248, 0.82);
+    line-height: 1.6;
+  }
+
+  .cta-duo {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr;
+    gap: 10px;
+  }
+  .glass-btn {
+    border: 1px solid rgba(255, 253, 248, 0.34);
+    background: rgba(255, 253, 248, 0.14);
+    backdrop-filter: blur(12px);
+    color: #fffdf8;
+    padding: 12px 10px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .glass-btn.gold {
+    background: linear-gradient(135deg, #e2be7d 0%, #c19249 100%);
+    color: #241b0f;
+    border: none;
+    font-weight: 600;
+    box-shadow: 0 8px 24px rgba(226, 190, 125, 0.35);
+  }
+
+  /* 隐藏式极简 RSVP 抽屉（平时完全不占屏幕） */
+  .rsvp-drawer {
+    position: fixed;
+    inset: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    background: rgba(14, 12, 10, 0.72);
+    backdrop-filter: blur(8px);
+    z-index: 90;
+    display: none;
+    align-items: flex-end;
+  }
+  .rsvp-drawer.open { display: flex; }
+  .drawer-sheet {
+    width: 100%;
+    background: #221e1a;
+    border-top: 1px solid rgba(230, 198, 138, 0.35);
+    border-radius: 24px 24px 0 0;
+    padding: 24px 20px 32px;
+    color: var(--ink);
+  }
+  .drawer-sheet h3 {
+    font-family: var(--serif);
+    color: var(--gold);
+    margin: 0 0 14px;
+    font-size: 19px;
+  }
+  .drawer-inp {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 253, 248, 0.18);
+    background: rgba(255, 253, 248, 0.08);
+    color: #fffdf8;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+  }
+  .drawer-inp::placeholder { color: rgba(255, 253, 248, 0.45); }
+  .drawer-close {
+    float: right;
+    background: transparent;
+    border: none;
+    color: rgba(255, 253, 248, 0.6);
+    font-size: 20px;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+<div class="cinema-viewport" id="viewport">
+  <audio id="bgm" src="assets/invite/bgm.mp3" loop preload="auto"></audio>
+  <canvas id="fxCanvas"></canvas>
+
+  <!-- 悬浮黑胶钮 -->
+  <button class="audio-orb" id="audioOrb" title="背景音乐" aria-label="音乐开关">
+    <svg viewBox="0 0 24 24"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+  </button>
+
+  <!-- 右侧章节指示器 -->
+  <div class="chapter-dots" id="dots">
+    <div class="c-dot active"></div>
+    <div class="c-dot"></div>
+    <div class="c-dot"></div>
+    <div class="c-dot"></div>
+  </div>
+
+  <!-- 0. 开场金箔光幕 -->
+  <div class="curtain" id="curtain">
+    <div class="curtain-inner">
+      <div class="curtain-en">A Film-Letter Wedding Invitation</div>
+      <h1 class="curtain-names">陆予安 &amp; 苏晚晴</h1>
+      <p class="curtain-date">2026 . 10 . 18 · 诚挚敬邀</p>
+      <div class="gold-seal" id="openBtn" role="button" tabindex="0">
+        <strong>L &amp; S</strong>
+        <span>OPEN</span>
+      </div>
+      <div class="curtain-tip">轻触金箔印 · 开启婚礼序幕</div>
+    </div>
+  </div>
+
+  <!-- 第一幕：全屏电影主视觉 -->
+  <section class="scene in-view" data-idx="0">
+    <img class="scene-bg" src="assets/invite/cover.jpg" alt="婚礼封面" />
+    <div class="scene-vignette"></div>
+    <div class="editorial-top">
+      <div class="mag-kicker">Save The Date · Oct 18, 2026</div>
+      <div class="mag-giant">FOREVER</div>
+      <div class="mag-giant outline">BEGINS</div>
+    </div>
+    <div class="scene-content">
+      <div class="scene-eyebrow">INVITATION · 婚礼邀请函</div>
+      <h2 class="scene-title">陆予安<em>&amp;</em>苏晚晴</h2>
+      <p class="scene-sub">“世间所有温柔奔赴，终有回响。”<br>谨定于金秋十月十八日，与您共赴这场花园之约。</p>
+      <div class="glass-countdown">
+        <span><strong id="dNum">--</strong>天</span>
+        <span><strong id="hNum">--</strong>时</span>
+        <span><strong id="mNum">--</strong>分</span>
+        <span><strong id="sNum">--</strong>秒</span>
+      </div>
+      <div class="swipe-up-cue">↑ 向上轻滑 · 看我们的故事</div>
+    </div>
+  </section>
+
+  <!-- 第二幕：故事 01（全屏咖啡馆初遇） -->
+  <section class="scene" data-idx="1">
+    <img class="scene-bg" src="assets/invite/story_01.jpg" alt="咖啡馆初遇" />
+    <div class="scene-vignette"></div>
+    <div class="editorial-top">
+      <div class="mag-kicker">Chapter 01 · Autumn 2021</div>
+      <div class="mag-giant" style="font-size:34px;">ONE CUP<br>OF RAIN</div>
+    </div>
+    <div class="scene-content">
+      <div class="scene-eyebrow">2021 . 09 · 老街巷口咖啡馆</div>
+      <h2 class="scene-title" style="font-size:25px;">那张借出去的纸巾<br>一记就是五年</h2>
+      <p class="scene-sub">那天傍晚下了点小雨，她嘴角沾了半点奶油没察觉，他笑着递过纸巾。后来整条街换过招牌，唯独这声笑一直响到了今天。</p>
+    </div>
+  </section>
+
+  <!-- 第三幕：故事 02（全屏落日牵手与旧钥匙） -->
+  <section class="scene" data-idx="2">
+    <img class="scene-bg" src="assets/invite/story_02.jpg" alt="落日旧钥匙" />
+    <div class="scene-vignette"></div>
+    <div class="editorial-top">
+      <div class="mag-kicker">Chapter 02 · Five Years</div>
+      <div class="mag-giant" style="font-size:34px;">SAME KEY<br>ONE HOME</div>
+    </div>
+    <div class="scene-content">
+      <div class="scene-eyebrow">2026 . 10 · 落日湖畔码头</div>
+      <h2 class="scene-title" style="font-size:25px;">搬过三次家的旧钥匙<br>终于换进同一扇门</h2>
+      <p class="scene-sub">走过一千八百多个早晚，这一次我们不赶车、不搬家了。十月十八日，请来现场见证我们把日子写成家。</p>
+    </div>
+  </section>
+
+  <!-- 第四幕：终章礼序 + 磨砂浮层导航与回执 -->
+  <section class="scene" data-idx="3">
+    <img class="scene-bg" src="assets/stickers/照-02.jpg" alt="仪式终章" style="filter:brightness(0.76);" />
+    <div class="scene-vignette"></div>
+    <div class="scene-content">
+      <div class="scene-eyebrow">10 . 18 · 婚礼当日礼序</div>
+      <h2 class="scene-title" style="font-size:26px;">敬备喜宴 · 静候光临</h2>
+
+      <div class="finale-glass">
+        <div class="finale-row"><span><strong>10:38</strong>花园迎宾 &amp; 拍立得留影</span><span>前庭草坪</span></div>
+        <div class="finale-row"><span><strong>11:18</strong>草坪证婚 &amp; 微电影首映</span><span>南侧花园</span></div>
+        <div class="finale-row"><span><strong>12:08</strong>喜宴华筵准时开席</span><span>晴岚厅</span></div>
+        <div class="finale-venue">
+          📍 郑州 · 栖云湖花园酒店（晴岚厅）<br>
+          郑州市郑东新区龙湖外环东路 18 号
+        </div>
+      </div>
+
+      <div class="cta-duo">
+        <a class="glass-btn" href="https://uri.amap.com/search?keyword=%E9%83%91%E5%B7%9E%E9%BE%99%E6%B9%96" target="_blank" rel="noopener">📍 地图导航</a>
+        <button class="glass-btn gold" id="openRsvpBtn" type="button">💌 确认赴约回执</button>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- 隐藏式极简 RSVP 抽屉 -->
+<div class="rsvp-drawer" id="rsvpDrawer">
+  <div class="drawer-sheet">
+    <button class="drawer-close" id="closeDrawerBtn" type="button">×</button>
+    <h3>诚挚席位预留</h3>
+    <input class="drawer-inp" id="gName" placeholder="您的姓名 / 微信昵称" />
+    <input class="drawer-inp" id="gCount" type="number" min="1" max="8" value="1" placeholder="出席人数" />
+    <input class="drawer-inp" id="gNote" placeholder="一句祝福或忌口备注（选填）" />
+    <button class="glass-btn gold" id="sendRsvpBtn" type="button" style="width:100%;margin-top:4px;">提交回执</button>
+    <div id="rsvpResult" style="margin-top:12px;font-size:13px;color:var(--gold);"></div>
+  </div>
+</div>
+
+<script>
+  // 1. 开场幕布 & 音乐
+  const curtain = document.getElementById('curtain');
+  const bgm = document.getElementById('bgm');
+  const audioOrb = document.getElementById('audioOrb');
+  let playing = false;
+
+  function startMusic() {
+    bgm.volume = 0.72;
+    bgm.play().then(() => { playing = true; audioOrb.classList.add('playing'); }).catch(() => {});
+  }
+  document.getElementById('openBtn').addEventListener('click', () => {
+    curtain.classList.add('lifted');
+    startMusic();
+  });
+  audioOrb.addEventListener('click', () => {
+    if (playing) { bgm.pause(); playing = false; audioOrb.classList.remove('playing'); }
+    else { startMusic(); }
+  });
+
+  // 2. 整屏滑动触发呼吸推近 + 章节指示器
+  const scenes = [...document.querySelectorAll('.scene')];
+  const dots = [...document.querySelectorAll('.c-dot')];
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        scenes.forEach(s => s.classList.remove('in-view'));
+        entry.target.classList.add('in-view');
+        const idx = Number(entry.target.dataset.idx);
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+    });
+  }, { root: document.getElementById('viewport'), threshold: 0.55 });
+  scenes.forEach(s => io.observe(s));
+
+  // 3. 实时倒计时
+  const target = Date.now() + (38 * 86400 + 5 * 3600 + 26 * 60 + 40) * 1000;
+  function tickCountdown() {
+    const diff = Math.max(0, target - Date.now());
+    document.getElementById('dNum').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('hNum').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    document.getElementById('mNum').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    document.getElementById('sNum').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  }
+  tickCountdown();
+  setInterval(tickCountdown, 1000);
+
+  // 4. RSVP 抽屉
+  const drawer = document.getElementById('rsvpDrawer');
+  document.getElementById('openRsvpBtn').addEventListener('click', () => drawer.classList.add('open'));
+  document.getElementById('closeDrawerBtn').addEventListener('click', () => drawer.classList.remove('open'));
+  drawer.addEventListener('click', e => { if (e.target === drawer) drawer.classList.remove('open'); });
+  document.getElementById('sendRsvpBtn').addEventListener('click', () => {
+    const n = document.getElementById('gName').value.trim();
+    const c = document.getElementById('gCount').value || 1;
+    const res = document.getElementById('rsvpResult');
+    if (!n) { res.textContent = '请先填上您的姓名~'; return; }
+    res.textContent = `已收到！谨为【${n}】（${c}位）在晴岚厅预留好席位，10 月 18 日不见不散。`;
+  });
+
+  // 5. Canvas 实时暖金光尘 + 柔焦花瓣粒子引擎
+  const canvas = document.getElementById('fxCanvas');
+  const ctx = canvas.getContext('2d');
+  let W, H;
+  function resizeFx() {
+    const rect = canvas.getBoundingClientRect();
+    W = canvas.width = rect.width * 2;
+    H = canvas.height = rect.height * 2;
+  }
+  window.addEventListener('resize', resizeFx);
+  resizeFx();
+
+  const motes = Array.from({ length: 34 }, () => ({
+    x: Math.random() * 900,
+    y: Math.random() * 1800,
+    r: 1.5 + Math.random() * 3.5,
+    vy: -0.35 - Math.random() * 0.55,
+    vx: (Math.random() - 0.5) * 0.4,
+    a: 0.25 + Math.random() * 0.55
+  }));
+
+  const petals = Array.from({ length: 14 }, () => ({
+    x: Math.random() * 900,
+    y: Math.random() * 1800,
+    w: 8 + Math.random() * 10,
+    h: 5 + Math.random() * 6,
+    vy: 0.75 + Math.random() * 0.9,
+    vx: -0.4 + Math.random() * 0.8,
+    rot: Math.random() * Math.PI * 2,
+    vrot: (Math.random() - 0.5) * 0.025,
+    a: 0.35 + Math.random() * 0.4
+  }));
+
+  function renderFx() {
+    ctx.clearRect(0, 0, W, H);
+    // 暖金微尘
+    for (const m of motes) {
+      m.y += m.vy; m.x += m.vx;
+      if (m.y < -10) { m.y = H + 10; m.x = Math.random() * W; }
+      ctx.beginPath();
+      ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 218, 165, ${m.a})`;
+      ctx.fill();
+    }
+    // 飘落粉白花瓣
+    for (const p of petals) {
+      p.y += p.vy; p.x += p.vx + Math.sin(p.y * 0.01) * 0.4; p.rot += p.vrot;
+      if (p.y > H + 20) { p.y = -20; p.x = Math.random() * W; }
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.w, p.h, 0, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(246, 214, 206, ${p.a})`;
+      ctx.fill();
+      ctx.restore();
+    }
+    requestAnimationFrame(renderFx);
+  }
+  renderFx();
+</script>
+</body>
+</html>
