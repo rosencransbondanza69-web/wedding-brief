@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>刮刮乐盲盒请柬 · 黄油黄缎面蝴蝶结</title>
+<style>
+  :root {
+    --butter: #f6e8be;     /* 2026流行黄油黄 */
+    --butter-deep: #ebd599;
+    --cream: #fffdf7;
+    --burgundy: #8b3a3a;   /* 复古勃艮第酒红蝴蝶结 */
+    --terra: #c46d5e;
+    --olive: #4a5a44;
+    --ink: #342c28;
+    --muted: #7b6f67;
+    --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: #e9dec2;
+    color: var(--ink);
+    font-family: var(--sans);
+    line-height: 1.65;
+  }
+  .shell {
+    max-width: 450px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: linear-gradient(180deg, var(--butter) 0%, #fbf3dc 55%, #fffaf0 100%);
+    padding: 14px 16px 46px;
+    box-shadow: 0 24px 64px rgba(52, 44, 40, 0.18);
+  }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 11.5px;
+  }
+  .top-bar a {
+    text-decoration: none;
+    color: var(--burgundy);
+    background: rgba(255,253,247,0.88);
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(139, 58, 58, 0.25);
+  }
+
+  /* 缎面蝴蝶结抬头 */
+  .bow-header {
+    text-align: center;
+    margin-bottom: 14px;
+  }
+  .bow-svg {
+    width: 68px;
+    height: 36px;
+    display: block;
+    margin: 0 auto 4px;
+  }
+  .kicker {
+    font-size: 10.5px;
+    letter-spacing: 3px;
+    color: var(--burgundy);
+    text-transform: uppercase;
+  }
+  .title {
+    font-family: var(--serif);
+    font-size: 24px;
+    font-weight: 700;
+    margin: 4px 0 2px;
+    color: var(--ink);
+  }
+  .sub { font-size: 12.5px; color: var(--muted); }
+
+  /* 刮刮乐主卡片 */
+  .scratch-wrap {
+    position: relative;
+    width: 100%;
+    border-radius: 20px;
+    overflow: hidden;
+    background: var(--cream);
+    border: 2px solid #fff;
+    box-shadow: 0 16px 38px rgba(139, 58, 58, 0.16);
+    margin-bottom: 16px;
+  }
+  .scratch-under {
+    position: relative;
+    padding: 14px 14px 18px;
+    text-align: center;
+  }
+  .scratch-under img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    border-radius: 12px;
+    display: block;
+    margin-bottom: 12px;
+  }
+  .reveal-date {
+    display: inline-block;
+    background: var(--burgundy);
+    color: #fffdf7;
+    font-family: var(--serif);
+    font-size: 13px;
+    letter-spacing: 2px;
+    padding: 4px 14px;
+    border-radius: 999px;
+    margin-bottom: 6px;
+  }
+  .reveal-line {
+    font-family: var(--serif);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .reveal-loc { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+  #scratchCanvas {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    touch-action: none;
+    cursor: crosshair;
+    z-index: 5;
+    transition: opacity 0.6s ease;
+  }
+  #scratchCanvas.cleared { opacity: 0; pointer-events: none; }
+
+  .scratch-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    font-size: 12px;
+    color: var(--burgundy);
+  }
+  .mini-pill {
+    border: 1px solid rgba(139, 58, 58, 0.35);
+    background: var(--cream);
+    color: var(--burgundy);
+    padding: 4px 12px;
+    border-radius: 999px;
+    font-size: 11.5px;
+    cursor: pointer;
+  }
+
+  /* 长辈端庄版 vs 朋友吃席版 一键切换 */
+  .tone-card {
+    background: var(--cream);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid rgba(139, 58, 58, 0.14);
+    box-shadow: 0 8px 24px rgba(52, 44, 40, 0.06);
+    margin-bottom: 16px;
+  }
+  .tone-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .tone-btn {
+    padding: 8px;
+    border-radius: 10px;
+    border: 1px solid #e6dac4;
+    background: #fbf5e6;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    font-weight: 600;
+  }
+  .tone-btn.active {
+    background: var(--burgundy);
+    color: #fffdf7;
+    border-color: var(--burgundy);
+  }
+  .tone-copy {
+    font-family: var(--serif);
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--ink);
+  }
+
+  /* 极简吃席回执 */
+  .rsvp-box {
+    background: var(--cream);
+    border-radius: 18px;
+    padding: 16px;
+    border: 1px solid rgba(139, 58, 58, 0.14);
+  }
+  .rsvp-row { display: flex; gap: 8px; }
+  .rsvp-row input {
+    flex: 1;
+    padding: 10px 12px;
+    border: 1px solid #e4d8be;
+    border-radius: 10px;
+    background: #fffdf7;
+    font-size: 13.5px;
+    outline: none;
+  }
+  .rsvp-row button {
+    border: none;
+    border-radius: 10px;
+    background: var(--burgundy);
+    color: #fffdf7;
+    padding: 10px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .rsvp-msg { margin-top: 10px; font-size: 12.5px; color: var(--olive); display: none; }
+</style>
+</head>
+<body>
+<div class="shell">
+  <audio id="bgm" src="assets/invite/bgm.mp3" loop preload="auto"></audio>
+
+  <div class="top-bar">
+    <a href="invite-swipe.html">看左滑快拍卡片 →</a>
+    <a href="invite-stickers.html">贴纸手账桌</a>
+    <a href="index.html">看报价</a>
+  </div>
+
+  <div class="bow-header">
+    <!-- 勃艮第缎面蝴蝶结手绘矢量 -->
+    <svg class="bow-svg" viewBox="0 0 80 42">
+      <path d="M40 21 C26 6, 8 8, 12 22 C15 32, 30 26, 40 21 Z" fill="#8b3a3a"/>
+      <path d="M40 21 C54 6, 72 8, 68 22 C65 32, 50 26, 40 21 Z" fill="#a24848"/>
+      <path d="M38 22 L26 39 L33 37 L40 24 Z" fill="#772f2f"/>
+      <path d="M42 22 L54 39 L47 37 L40 24 Z" fill="#8b3a3a"/>
+      <circle cx="40" cy="21" r="5" fill="#c46d5e"/>
+    </svg>
+    <div class="kicker">LUCKY SCRATCH INVITE</div>
+    <h1 class="title">您有一张喜事刮刮卡</h1>
+    <div class="sub">用手指刮开金色涂层 · 解锁婚礼日期与照片</div>
+  </div>
+
+  <!-- 刮刮乐涂层卡片 -->
+  <div class="scratch-wrap" id="scratchWrap">
+    <div class="scratch-under">
+      <img src="assets/invite/story_01.jpg" alt="咖啡馆欢笑合照" />
+      <div class="reveal-date">2026 . 10 . 18 · 11:18</div>
+      <div class="reveal-line">陆予安 &amp; 苏晚晴 · 持证上岗啦！</div>
+      <div class="reveal-loc">郑州 · 栖云湖花园酒店（晴岚厅）</div>
+    </div>
+    <canvas id="scratchCanvas"></canvas>
+  </div>
+
+  <div class="scratch-actions">
+    <span id="scratchHint">👆 在上方金色区域涂抹刮开</span>
+    <div style="display:flex;gap:6px;">
+      <button class="mini-pill" id="musicBtn" type="button">🎵 放歌</button>
+      <button class="mini-pill" id="revealAllBtn" type="button">一键全刮开</button>
+    </div>
+  </div>
+
+  <!-- 长辈端庄版 vs 朋友吃席版 切换演示 -->
+  <div class="tone-card">
+    <div class="tone-switch">
+      <button class="tone-btn active" data-tone="friend" type="button">朋友整活文案版</button>
+      <button class="tone-btn" data-tone="elder" type="button">长辈端庄大字版</button>
+    </div>
+    <div class="tone-copy" id="toneCopy">
+      “重大喜讯！本世纪最强‘长期合伙人’并购案将于 10 月 18 日 11:18 正式敲钟！诚邀各位股东准时到栖云湖晴岚厅吃席领糖，不见不散！”
+    </div>
+  </div>
+
+  <div class="rsvp-box">
+    <div class="rsvp-row">
+      <input id="sName" type="text" placeholder="填上您的姓名 · 占个吃席好位置" />
+      <button id="sBtn" type="button">确认赴约</button>
+    </div>
+    <div class="rsvp-msg" id="sMsg"></div>
+  </div>
+</div>
+
+<script>
+  const canvas = document.getElementById('scratchCanvas');
+  const wrap = document.getElementById('scratchWrap');
+  const ctx = canvas.getContext('2d');
+  let scratching = false;
+  let cleared = false;
+
+  function initScratch() {
+    const rect = wrap.getBoundingClientRect();
+    canvas.width = rect.width * 2;
+    canvas.height = rect.height * 2;
+    ctx.scale(2, 2);
+
+    const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+    grad.addColorStop(0, '#d8b674');
+    grad.addColorStop(0.5, '#ebd39e');
+    grad.addColorStop(1, '#c39b56');
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, rect.width, rect.height);
+
+    // 涂层纹理文字
+    ctx.fillStyle = 'rgba(110, 72, 28, 0.22)';
+    ctx.font = 'bold 14px sans-serif';
+    for (let y = 30; y < rect.height; y += 44) {
+      for (let x = 16; x < rect.width; x += 110) {
+        ctx.fillText('✦ 喜事待揭晓', x, y);
+      }
+    }
+    ctx.fillStyle = '#5a3b18';
+    ctx.font = 'bold 20px "Songti SC", serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('✨ 用手指刮开这层金箔 ✨', rect.width / 2, rect.height / 2);
+  }
+  window.addEventListener('load', initScratch);
+
+  function scratchAt(clientX, clientY) {
+    if (cleared) return;
+    const rect = canvas.getBoundingClientRect();
+    const x = clientX - rect.left;
+    const y = clientY - rect.top;
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.beginPath();
+    ctx.arc(x, y, 26, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  canvas.addEventListener('pointerdown', e => {
+    scratching = true;
+    canvas.setPointerCapture(e.pointerId);
+    scratchAt(e.clientX, e.clientY);
+  });
+  canvas.addEventListener('pointermove', e => {
+    if (!scratching) return;
+    scratchAt(e.clientX, e.clientY);
+  });
+  canvas.addEventListener('pointerup', () => { scratching = false; });
+
+  document.getElementById('revealAllBtn').addEventListener('click', () => {
+    cleared = true;
+    canvas.classList.add('cleared');
+    document.getElementById('scratchHint').textContent = '🎉 已揭晓！欢迎 10 月 18 日来喝喜酒';
+  });
+
+  // 音乐
+  const bgm = document.getElementById('bgm');
+  const musicBtn = document.getElementById('musicBtn');
+  let playing = false;
+  musicBtn.addEventListener('click', () => {
+    if (playing) { bgm.pause(); playing = false; musicBtn.textContent = '🎵 放歌'; }
+    else { bgm.volume = 0.72; bgm.play().then(() => { playing = true; musicBtn.textContent = '⏸ 暂停'; }).catch(() => {}); }
+  });
+
+  // 朋友版 vs 长辈版文案一键切换
+  const copyMap = {
+    friend: '“重大喜讯！本世纪最强‘长期合伙人’并购案将于 10 月 18 日 11:18 正式敲钟！诚邀各位股东准时到栖云湖晴岚厅吃席领糖，不见不散！”',
+    elder: '“谨定于公历 2026 年 10 月 18 日（农历九月初八）上午 11 时 18 分，在郑州栖云湖花园酒店晴岚厅为陆予安、苏晚晴举行结婚典礼，敬备薄酌，恭候至亲长辈光临。”'
+  };
+  document.querySelectorAll('.tone-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.tone-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const el = document.getElementById('toneCopy');
+      el.textContent = copyMap[btn.dataset.tone];
+      el.style.fontSize = btn.dataset.tone === 'elder' ? '15.5px' : '14px';
+    });
+  });
+
+  document.getElementById('sBtn').addEventListener('click', () => {
+    const n = document.getElementById('sName').value.trim();
+    const m = document.getElementById('sMsg');
+    m.style.display = 'block';
+    m.textContent = n ? `收到！已为【${n}】留好 10 月 18 日喜宴席位！` : '请先填写您的姓名哦~';
+  });
+</script>
+</body>
+</html>
