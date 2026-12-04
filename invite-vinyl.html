@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>黑胶唱片机请柬 · 陆予安 &amp; 苏晚晴</title>
+<style>
+  :root {
+    --bg: #f4ece0;
+    --wood: #6e4e39;
+    --wood-dark: #4f3626;
+    --cream: #fffcf5;
+    --gold: #c69a5b;
+    --rose: #b86c60;
+    --sage: #6d7f6a;
+    --ink: #2f2a25;
+    --muted: #7a7066;
+    --serif: "Songti SC", "STSong", "SimSun", Georgia, serif;
+    --sans: "PingFang SC", "Microsoft YaHei", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: #dfd3c2;
+    color: var(--ink);
+    font-family: var(--sans);
+  }
+  .shell {
+    max-width: 450px;
+    min-height: 100vh;
+    margin: 0 auto;
+    background: var(--bg);
+    padding: 16px 16px 40px;
+    box-shadow: 0 24px 64px rgba(47, 42, 37, 0.22);
+  }
+  .top-nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .top-nav a {
+    text-decoration: none;
+    color: var(--wood);
+    background: var(--cream);
+    padding: 4px 11px;
+    border-radius: 999px;
+    border: 1px solid rgba(110, 78, 57, 0.25);
+  }
+
+  /* 实体黑胶唱机面板 */
+  .turntable {
+    background: linear-gradient(145deg, #7c5941, #5a3e2b);
+    border-radius: 22px;
+    padding: 18px 16px 20px;
+    box-shadow: 0 18px 40px rgba(79, 54, 38, 0.28), inset 0 2px 4px rgba(255,255,255,0.2);
+    position: relative;
+    margin-bottom: 18px;
+  }
+  .platter-area {
+    background: #f9f3e8;
+    border-radius: 16px;
+    padding: 20px 12px 16px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow: hidden;
+  }
+  .album-title {
+    font-family: var(--serif);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    color: var(--wood-dark);
+    margin-bottom: 4px;
+  }
+  .album-sub {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+
+  /* 12 寸黑胶唱片 */
+  .vinyl-wrap {
+    position: relative;
+    width: 236px;
+    height: 236px;
+    cursor: pointer;
+  }
+  .vinyl {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background:
+      repeating-radial-gradient(circle at center, #252220 0px, #252220 2px, #35302c 3px, #1e1b19 4px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.34);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: spinVinyl 9s linear infinite;
+    animation-play-state: paused;
+  }
+  .vinyl.spinning { animation-play-state: running; }
+  @keyframes spinVinyl { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* 唱片中心封面贴纸 */
+  .vinyl-label {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    border: 4px solid var(--gold);
+    overflow: hidden;
+    position: relative;
+  }
+  .vinyl-label img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .vinyl-hole {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: #f9f3e8;
+    border: 2px solid var(--gold);
+  }
+
+  /* 黄铜唱臂唱针 */
+  .tonearm {
+    position: absolute;
+    top: 54px;
+    right: 20px;
+    width: 18px;
+    height: 126px;
+    transform-origin: 9px 9px;
+    transform: rotate(-28deg);
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+    z-index: 5;
+  }
+  .tonearm.engaged { transform: rotate(12deg); }
+  .arm-pivot {
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #e2be84, #9c7239);
+    border: 2px solid #fff;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.25);
+  }
+  .arm-rod {
+    width: 4px; height: 102px;
+    margin: -2px auto 0;
+    background: linear-gradient(90deg, #b88c4f, #ecd09c, #9a7038);
+    border-radius: 3px;
+  }
+  .arm-head {
+    width: 14px; height: 22px;
+    margin: -2px auto 0;
+    background: #3d342d;
+    border: 1px solid var(--gold);
+    border-radius: 3px;
+  }
+
+  .play-hint {
+    margin-top: 14px;
+    font-size: 12px;
+    color: var(--rose);
+    background: #f9ebe8;
+    padding: 5px 14px;
+    border-radius: 999px;
+    cursor: pointer;
+  }
+
+  /* 翻页式唱片封套 Tabs（Side A / Side B / 留名） */
+  .sleeve-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  .sleeve-tab {
+    border: 1px solid rgba(110, 78, 57, 0.25);
+    background: var(--cream);
+    color: var(--muted);
+    padding: 9px 6px;
+    border-radius: 12px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+    text-align: center;
+  }
+  .sleeve-tab.active {
+    background: var(--wood);
+    color: #fffcf5;
+    border-color: var(--wood);
+  }
+
+  .sleeve-card {
+    background: var(--cream);
+    border: 1px solid rgba(110, 78, 57, 0.18);
+    border-radius: 16px;
+    padding: 18px 16px;
+    min-height: 250px;
+    box-shadow: 0 8px 24px rgba(79, 54, 38, 0.08);
+  }
+  .panel { display: none; }
+  .panel.active { display: block; animation: fadeIn 0.35s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .track-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px dashed #e2d8c7;
+    font-size: 13.5px;
+  }
+  .track-row:last-child { border-bottom: none; }
+  .track-num {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-weight: 700;
+    margin-right: 10px;
+  }
+  .vinyl-inp {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dfd3c2;
+    border-radius: 10px;
+    background: var(--bg);
+    margin-bottom: 10px;
+    font-size: 14px;
+    outline: none;
+  }
+  .vinyl-btn {
+    width: 100%;
+    padding: 11px;
+    border: none;
+    border-radius: 10px;
+    background: var(--wood);
+    color: #fffcf5;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <audio id="bgm" src="assets/invite/bgm.mp3" loop preload="auto"></audio>
+
+  <div class="top-nav">
+    <a href="invite-stickers.html">← 看贴纸手账桌</a>
+    <a href="invitation.html">回莫兰迪主版</a>
+    <a href="index.html">看报价 →</a>
+  </div>
+
+  <!-- 实体唱机 -->
+  <div class="turntable">
+    <div class="platter-area">
+      <div class="album-title">陆予安 &amp; 苏晚晴 · 结婚专辑</div>
+      <div class="album-sub">ALBUM NO. 20261018 · SIDE A/B</div>
+
+      <div class="tonearm" id="tonearm">
+        <div class="arm-pivot"></div>
+        <div class="arm-rod"></div>
+        <div class="arm-head"></div>
+      </div>
+
+      <div class="vinyl-wrap" id="vinylBtn">
+        <div class="vinyl" id="vinyl">
+          <div class="vinyl-label">
+            <img src="assets/invite/cover.jpg" alt="黑胶封面" />
+            <div class="vinyl-hole"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="play-hint" id="playHint">点击黑胶唱片 · 放下唱针播放喜庆音乐</div>
+    </div>
+  </div>
+
+  <!-- 唱片封套翻面切换 -->
+  <div class="sleeve-tabs">
+    <button class="sleeve-tab active" data-tab="sideA">SIDE A · 故事</button>
+    <button class="sleeve-tab" data-tab="sideB">SIDE B · 礼序</button>
+    <button class="sleeve-tab" data-tab="rsvp">BONUS · 赴约</button>
+  </div>
+
+  <div class="sleeve-card">
+    <div class="panel active" id="sideA">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px;">
+        <img src="assets/invite/story_01.jpg" style="width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover;" alt="咖啡馆" />
+        <img src="assets/invite/story_02.jpg" style="width:100%;border-radius:10px;aspect-ratio:4/3;object-fit:cover;" alt="旧钥匙" />
+      </div>
+      <div style="font-family:var(--serif);font-size:13.5px;line-height:1.8;">
+        <strong>A1. 巷口咖啡馆的纸巾（2021）</strong><br>
+        嘴角半点奶油换来五年早晚相伴。<br>
+        <strong>A2. 换进同一个门牌的旧钥匙（2026）</strong><br>
+        10 月 18 日，这首属于我们的歌正式发行。
+      </div>
+    </div>
+
+    <div class="panel" id="sideB">
+      <div class="track-row"><span><span class="track-num">01</span>草坪签到 &amp; 黑胶留影</span><span>10:38</span></div>
+      <div class="track-row"><span><span class="track-num">02</span>证婚誓言 &amp; 微电影首映</span><span>11:18</span></div>
+      <div class="track-row"><span><span class="track-num">03</span>晴岚厅喜宴开席</span><span>12:08</span></div>
+      <div style="margin-top:12px;font-size:12.5px;color:var(--muted);">
+        📍 郑州 · 栖云湖花园酒店（晴岚厅）<br>
+        👗 建议穿搭：暖米白 / 焦糖棕 / 鼠尾草绿
+      </div>
+    </div>
+
+    <div class="panel" id="rsvp">
+      <input class="vinyl-inp" id="vName" placeholder="您的姓名（签名上黑胶封套）" />
+      <input class="vinyl-inp" id="vNote" placeholder="点歌或写一句祝福" />
+      <button class="vinyl-btn" id="vSubmit">确认赴约</button>
+      <div id="vMsg" style="margin-top:10px;font-size:13px;color:var(--rose);"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const bgm = document.getElementById('bgm');
+  const vinyl = document.getElementById('vinyl');
+  const arm = document.getElementById('tonearm');
+  const hint = document.getElementById('playHint');
+  let playing = false;
+
+  function togglePlay() {
+    if (playing) {
+      bgm.pause();
+      vinyl.classList.remove('spinning');
+      arm.classList.remove('engaged');
+      hint.textContent = '已暂停 · 点击唱片继续播放';
+      playing = false;
+    } else {
+      bgm.volume = 0.72;
+      bgm.play().then(() => {
+        vinyl.classList.add('spinning');
+        arm.classList.add('engaged');
+        hint.textContent = '正在播放《咱们结婚吧》· 点击暂停';
+        playing = true;
+      }).catch(() => {});
+    }
+  }
+  document.getElementById('vinylBtn').addEventListener('click', togglePlay);
+  hint.addEventListener('click', togglePlay);
+
+  document.querySelectorAll('.sleeve-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+      document.querySelectorAll('.sleeve-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+      tab.classList.add('active');
+      document.getElementById(tab.dataset.tab).classList.add('active');
+    });
+  });
+
+  document.getElementById('vSubmit').addEventListener('click', () => {
+    const n = document.getElementById('vName').value.trim();
+    const msg = document.getElementById('vMsg');
+    if (!n) { msg.textContent = '请先输入您的姓名~'; return; }
+    msg.textContent = `已收到【${n}】的赴约签名，10 月 18 日现场见！`;
+  });
+</script>
+</body>
+</html>
